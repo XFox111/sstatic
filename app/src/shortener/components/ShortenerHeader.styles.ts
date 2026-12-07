@@ -33,5 +33,8 @@ export const useStyles_ShortenerHeader = makeStyles({
 		flexGrow: 1,
 		justifyContent: "flex-end",
 		gap: tokens.spacingHorizontalMNudge
+	},
+	divider: {
+		flexGrow: "initial"
 	}
 });
