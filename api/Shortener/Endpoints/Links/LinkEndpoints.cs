@@ -14,6 +14,8 @@ public static partial class LinkEndpoints
 		RouteGroupBuilder group = builder.MapGroup("/shortener")
 			.WithTags("Links");
 
+		group.MapResetVisits();
+
 		RouteGroupBuilder linksGroup = group.MapGroup("/links");
 
 		linksGroup.MapListLinks();

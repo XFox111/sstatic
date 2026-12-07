@@ -18,6 +18,9 @@ export const links =
 
 	delete: (slug: string): Promise<ApiResponse<void>> =>
 		api.delete(`api/shortener/links/${slug}`),
+
+	resetCounters: (): Promise<ApiResponse<void>> =>
+		api.delete(`api/shortener/visits`)
 };
 
 export type UpdateLinkRequest =

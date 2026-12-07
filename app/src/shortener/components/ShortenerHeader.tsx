@@ -1,6 +1,7 @@
-import { Button, Dropdown, mergeClasses, Option, Tooltip, type OptionOnSelectData, type SelectionEvents } from "@fluentui/react-components";
-import { Add20Regular, ArrowClockwise20Regular, FilterDismiss20Regular, Tag20Regular } from "@fluentui/react-icons";
+import { Button, Divider, Dropdown, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, mergeClasses, Option, Tooltip, type OptionOnSelectData, type SelectionEvents } from "@fluentui/react-components";
+import { Add20Regular, ArrowClockwise20Regular, ArrowReset20Regular, bundleIcon, FilterDismiss20Regular, SettingsCogMultiple20Filled, SettingsCogMultiple20Regular, Tag20Regular } from "@fluentui/react-icons";
 import { useMemo } from "react";
+import { links } from "../../api";
 import type { Tag } from "../../api/tags";
 import useDialog from "../../hooks/useDialog";
 import ManageTagsDialog from "../dialogs/ManageTagsDialog";
@@ -38,6 +39,25 @@ export default function ShortenerHeader({ filters: filter, onFilterUpdated }: Sh
 		onFilterUpdated({ state: "all", tags: [] });
 	}
 
+	function resetCounters(): void
+	{
+		dialog.pushPrompt({
+			title: "Reset counters",
+			content: "This action will reset visit counters for ALL short links. Are you sure you want to continue?",
+			confirmText: "Reset",
+			destructive: true,
+			onConfirm: async setError =>
+			{
+				const [success, error] = await links.resetCounters();
+
+				if (success)
+					refresh();
+				else
+					setError(error.detail || error.title)
+			}
+		});
+	}
+
 	return (
 		<header className={cls.header}>
 			<div className={cls.filters}>
@@ -67,6 +87,25 @@ export default function ShortenerHeader({ filters: filter, onFilterUpdated }: Sh
 			</div>
 
 			<div className={cls.actions}>
+
+				<Menu>
+					<MenuTrigger>
+						<Tooltip relationship="label" content="Global options">
+							<Button appearance="subtle" icon={ <OptionIcon /> } />
+						</Tooltip>
+					</MenuTrigger>
+
+					<MenuPopover>
+						<MenuList>
+							<MenuItem icon={<ArrowReset20Regular />} onClick={resetCounters}>
+								Reset visit counters
+							</MenuItem>
+						</MenuList>
+					</MenuPopover>
+				</Menu>
+
+				<Divider vertical className={cls.divider} />
+
 				<Tooltip relationship="label" content="Refresh">
 					<Button appearance="subtle" icon={<ArrowClockwise20Regular />} onClick={refresh} />
 				</Tooltip>
@@ -82,6 +121,8 @@ export default function ShortenerHeader({ filters: filter, onFilterUpdated }: Sh
 		</header>
 	);
 }
+
+const OptionIcon = bundleIcon(SettingsCogMultiple20Filled, SettingsCogMultiple20Regular);
 
 const stateFilterOptions: Record<StateFilter, string> =
 {
