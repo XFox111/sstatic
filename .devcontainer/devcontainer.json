@@ -35,6 +35,15 @@
 		"backend": "dotnet restore /workspaces/sstatic/api/SStatic.slnx",
 		"docs": "cd /workspaces/sstatic/docs && npm install",
 		"eftool": "dotnet tool install --global dotnet-ef"
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-dotnettools.csdevkit",
+				"esbenp.prettier-vscode",
+				"dbaeumer.vscode-eslint"
+			]
+		}
 	}
 
 	// Configure tool-specific properties.
