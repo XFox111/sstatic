@@ -108,9 +108,15 @@ app.UseWithHost(appConfig.Host, appBuilder =>
 app.MapAppEndpoints(appConfig.Prefix, mapOpenApi: appConfig.EnableOpenApi.Value)
 	.RequireHost(appConfig.Host);
 
-app.MapGet("/robots.txt", (IWebHostEnvironment env) =>
+app.MapGet("/robots.txt", (
+	IWebHostEnvironment env,
+	[FromKeyedServices("files")] PhysicalFileProvider? fileProvider = null
+) =>
 {
-	IFileInfo robotsFile = env.WebRootFileProvider.GetFileInfo("robots.txt");
+	IFileInfo? robotsFile = fileProvider?.GetFileInfo("robots.txt");
+
+	if (robotsFile?.Exists is not true)
+		robotsFile = env.WebRootFileProvider.GetFileInfo("robots.txt");
 
 	return robotsFile.Exists
 		? Results.File(robotsFile.PhysicalPath!, "text/plain")
