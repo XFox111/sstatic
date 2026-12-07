@@ -11,15 +11,16 @@ public static partial class LinkEndpoints
 	/// <returns>The route group builder for the link endpoints.</returns>
 	public static RouteGroupBuilder MapLinkEndpoints(this IEndpointRouteBuilder builder)
 	{
-		RouteGroupBuilder group = builder.MapGroup("/links")
+		RouteGroupBuilder group = builder.MapGroup("/shortener")
 			.WithTags("Links");
 
-		group.MapListLinks();
+		RouteGroupBuilder linksGroup = group.MapGroup("/links");
 
-		group.MapCreateLink();
-		group.MapGetLink();
-		group.MapUpdateLink();
-		group.MapDeleteLink();
+		linksGroup.MapListLinks();
+		linksGroup.MapCreateLink();
+		linksGroup.MapGetLink();
+		linksGroup.MapUpdateLink();
+		linksGroup.MapDeleteLink();
 
 		return group;
 	}

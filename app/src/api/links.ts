@@ -5,19 +5,19 @@ import type { Tag } from "./tags";
 export const links =
 {
 	list: (request?: ListLinksRequest): Promise<ApiResponse<ShortLink[]>> =>
-		api.get("api/links", request),
+		api.get("api/shortener/links", request),
 
 	create: (request: UpdateLinkRequest): Promise<ApiResponse<ShortLink>> =>
-		api.post("api/links", request),
+		api.post("api/shortener/links", request),
 
 	get: (slug: string): Promise<ApiResponse<ShortLink>> =>
-		api.get(`api/links/${slug}`),
+		api.get(`api/shortener/links/${slug}`),
 
 	update: (slug: string, request: UpdateLinkRequest): Promise<ApiResponse<ShortLink>> =>
-		api.post(`api/links/${slug}`, request),
+		api.post(`api/shortener/links/${slug}`, request),
 
 	delete: (slug: string): Promise<ApiResponse<void>> =>
-		api.delete(`api/links/${slug}`)
+		api.delete(`api/shortener/links/${slug}`),
 };
 
 export type UpdateLinkRequest =
