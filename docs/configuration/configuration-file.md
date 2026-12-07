@@ -42,6 +42,11 @@
 		}
 	},
 	"Analytics": {
+		"GoogleAnalytics": {
+			"MeasurementId": "G-XXXXXXXXXX",
+			"ApiSecret": "",
+			"Endpoint": "https://www.google-analytics.com/mp/collect"
+		},
 		"Plausible": {
 			"DomainName": "",
 			"Endpoint": "https://plausible.io/api/event"
@@ -91,6 +96,11 @@ PasswordHash =
 [Analytics:Plausible]
 Endpoint = https://plausible.io/api/event
 DomainName =
+
+[Analytics:GoogleAnalytics]
+MeasurementId = G-XXXXXXXXXX
+ApiSecret =
+Endpoint = https://www.google-analytics.com/mp/collect
 
 [Analytics:Webhook]
 Endpoint =

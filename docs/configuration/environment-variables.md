@@ -50,6 +50,14 @@
 
 ## Analytics
 
+### Google Analytics 4
+
+| Name | Description | Default value |
+| ---- | ----------- | ------------- |
+| `GOOGLE_ANALYTICS_MEASUREMENT_ID` | Google Analytics 4 measurement ID. | |
+| `GOOGLE_ANALYTICS_API_SECRET` | Google Analytics Measurement Protocol API secret. | |
+| `GOOGLE_ANALYTICS_ENDPOINT` | Measurement Protocol collection endpoint. | `https://www.google-analytics.com/mp/collect` |
+
 ### Plausible
 
 | Name | Description | Default value |

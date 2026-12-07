@@ -1,3 +1,4 @@
+using SStatic.Analytics.GoogleAnalytics;
 using SStatic.Analytics.Plausible;
 using SStatic.Analytics.Webhook;
 
@@ -8,6 +9,11 @@ namespace SStatic.Analytics.Configuration;
 /// </summary>
 public class AnalyticsConfig
 {
+	/// <summary>
+	/// Configuration for Google Analytics 4.
+	/// </summary>
+	public GoogleAnalyticsConfig? GoogleAnalytics { get; set; } = null;
+
 	/// <summary>
 	/// Configuration for Plausible analytics service.
 	/// </summary>

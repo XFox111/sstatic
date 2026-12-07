@@ -1,4 +1,5 @@
 using SStatic.Analytics.Configuration;
+using SStatic.Analytics.GoogleAnalytics;
 using SStatic.Analytics.Plausible;
 using SStatic.Analytics.Services;
 using SStatic.Analytics.Webhook;
@@ -17,6 +18,13 @@ public static class BuilderExtensions
 	public static IServiceCollection AddAnalytics(this IServiceCollection services, IConfigurationSection configuration)
 	{
 		AnalyticsConfig? analyticsConfig = configuration.Get<AnalyticsConfig>();
+
+		if (analyticsConfig?.GoogleAnalytics is not null)
+			services
+				.AddSingleton(analyticsConfig.GoogleAnalytics)
+				.AddScoped<GeoIpService>()
+				.AddSingleton(_ => Parser.GetDefault())
+				.AddScoped<IAnalyticsProvider, GoogleAnalyticsProvider>();
 
 		if (analyticsConfig?.Plausible is not null)
 			services

@@ -136,6 +136,10 @@ SSTATIC_OIDC_CLIENT_SECRET=
 # PLAUSIBLE_DOMAIN_NAME=
 # PLAUSIBLE_ENDPOINT=
 
+# GOOGLE_ANALYTICS_MEASUREMENT_ID=
+# GOOGLE_ANALYTICS_API_SECRET=
+# GOOGLE_ANALYTICS_ENDPOINT=https://www.google-analytics.com/mp/collect
+
 # WEBHOOK_ENDPOINT=
 # WEBHOOK_METHOD=
 # WEBHOOK_BODY_TEMPLATE_FILE=
@@ -177,6 +181,11 @@ SSTATIC_OIDC_CLIENT_SECRET=
 		} */
 	}
 	/* "Analytics": {
+		"GoogleAnalytics": {
+			"MeasurementId": "G-XXXXXXXXXX",
+			"ApiSecret": "",
+			"Endpoint": "https://www.google-analytics.com/mp/collect"
+		},
 		"Plausible": {
 			"DomainName": "",
 			"Endpoint": "https://plausible.io/api/event"
@@ -229,6 +238,11 @@ ClientSecret =
 ; [Analytics:Plausible]
 ; Endpoint = https://plausible.io/api/event
 ; DomainName =
+
+; [Analytics:GoogleAnalytics]
+; MeasurementId = G-XXXXXXXXXX
+; ApiSecret =
+; Endpoint = https://www.google-analytics.com/mp/collect
 
 ; [Analytics:Webhook]
 ; Endpoint =

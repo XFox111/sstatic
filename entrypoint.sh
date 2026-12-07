@@ -110,18 +110,33 @@ if [ -n "$PLAUSIBLE_ENDPOINT" ]; then
 fi
 
 if [ -n "$WEBHOOK_ENDPOINT" ]; then
-	export Analytics__Webhoook__Endpoint="$WEBHOOK_ENDPOINT"
+	export Analytics__Webhook__Endpoint="$WEBHOOK_ENDPOINT"
 	echo "WEBHOOK_ENDPOINT=$WEBHOOK_ENDPOINT"
 fi
 
 if [ -n "$WEBHOOK_METHOD" ]; then
-	export Analytics__Webhoook__Method="$WEBHOOK_METHOD"
+	export Analytics__Webhook__Method="$WEBHOOK_METHOD"
 	echo "WEBHOOK_METHOD=$WEBHOOK_METHOD"
 fi
 
 if [ -n "$WEBHOOK_BODY_TEMPLATE_FILE" ]; then
-	export Analytics__Webhoook__BodyTemplateFile="$WEBHOOK_BODY_TEMPLATE_FILE"
+	export Analytics__Webhook__BodyTemplateFile="$WEBHOOK_BODY_TEMPLATE_FILE"
 	echo "WEBHOOK_BODY_TEMPLATE_FILE=$WEBHOOK_BODY_TEMPLATE_FILE"
+fi
+
+if [ -n "$GOOGLE_ANALYTICS_MEASUREMENT_ID" ]; then
+	export Analytics__GoogleAnalytics__MeasurementId="$GOOGLE_ANALYTICS_MEASUREMENT_ID"
+	echo "GOOGLE_ANALYTICS_MEASUREMENT_ID=$GOOGLE_ANALYTICS_MEASUREMENT_ID"
+fi
+
+if [ -n "$GOOGLE_ANALYTICS_API_SECRET" ]; then
+	export Analytics__GoogleAnalytics__ApiSecret="$GOOGLE_ANALYTICS_API_SECRET"
+	echo "GOOGLE_ANALYTICS_API_SECRET=***"
+fi
+
+if [ -n "$GOOGLE_ANALYTICS_ENDPOINT" ]; then
+	export Analytics__GoogleAnalytics__Endpoint="$GOOGLE_ANALYTICS_ENDPOINT"
+	echo "GOOGLE_ANALYTICS_ENDPOINT=$GOOGLE_ANALYTICS_ENDPOINT"
 fi
 
 echo "Ensuring data directories exist..."
