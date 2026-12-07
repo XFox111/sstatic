@@ -13,6 +13,7 @@ namespace SStatic.Shortener.Endpoints.Links;
 /// <param name="Tags">The tags associated with the short link.</param>
 public record UpdateLinkRequest(
 	[property: RegularExpression(@"^[a-zA-Z0-9-_.]+$", ErrorMessage = "Slug can only contain letters, numbers, hyphens, underscores, and periods.")]
+	[property: Required(ErrorMessage = "Slug is required.")]
 	string Slug,
 	Uri RedirectUrl,
 	bool ForwardQuery,
