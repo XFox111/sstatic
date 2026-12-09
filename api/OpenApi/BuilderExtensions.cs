@@ -19,21 +19,6 @@ public static class BuilderExtensions
 			.AddOperationTransformer<OperationTransformer>()
 			.AddDocumentTransformer((document, context, ct) =>
 			{
-				string serverUrl = document.Servers!.First().Url!;
-
-				if (serverUrl.StartsWith("http:"))
-				{
-					IHttpContextAccessor contextAccessor = context.ApplicationServices.GetRequiredService<IHttpContextAccessor>();
-
-					if (contextAccessor.HttpContext?.Request.UsesHttps() is true)
-						document.Servers = [
-							new OpenApiServer
-							{
-								Url = "https:" + serverUrl[5..]
-							}
-						];
-				}
-
 				document.Info.License ??= new OpenApiLicense
 				{
 					Name = "MIT",

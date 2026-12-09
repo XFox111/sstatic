@@ -1,6 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using IPNetwork = System.Net.IPNetwork;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using SStatic;
@@ -53,8 +55,7 @@ if (appConfig.EnableOpenApi is true)
 	builder.Services
 		.AddOpenApi(options =>
 			options.AddTransformers()
-		)
-		.AddHttpContextAccessor(); // Needed to determine whether we use https
+		);
 
 // Configure key services
 builder.Services
@@ -65,6 +66,16 @@ builder.Services
 // Configure authentication
 builder.Services.AddAuthorization();
 builder.AddAuthentication(appConfig.Prefix);
+
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+	options.ForwardedHeaders = ForwardedHeaders.All;
+
+	if (appConfig.AllowedProxies.Length > 0)
+		foreach (string cidr in appConfig.AllowedProxies)
+			if (IPNetwork.TryParse(cidr, out IPNetwork network))
+				options.KnownIPNetworks.Add(network);
+});
 
 builder.Services.AddCors(options =>
 	options.AddDefaultPolicy(policy =>
@@ -83,6 +94,7 @@ using (IServiceScope scope = app.Services.CreateScope())
 	context.Database.Migrate();
 }
 
+app.UseForwardedHeaders();
 app.UseCors();
 app.UseRouting();
 
