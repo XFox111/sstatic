@@ -77,14 +77,6 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 				options.KnownIPNetworks.Add(network);
 });
 
-builder.Services.AddCors(options =>
-	options.AddDefaultPolicy(policy =>
-		policy
-			.WithMethods("GET", "PUT", "POST", "DELETE", "OPTIONS", "PATCH")
-			.AllowAnyOrigin()
-	)
-);
-
 WebApplication app = builder.Build();
 
 // Perform database migration, if needed
@@ -95,7 +87,6 @@ using (IServiceScope scope = app.Services.CreateScope())
 }
 
 app.UseForwardedHeaders();
-app.UseCors();
 app.UseRouting();
 
 // Use this middleware only if request was resolved to an endpoint
