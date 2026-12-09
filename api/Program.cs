@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using IPNetwork = System.Net.IPNetwork;
@@ -66,6 +67,19 @@ builder.Services
 // Configure authentication
 builder.Services.AddAuthorization();
 builder.AddAuthentication(appConfig.Prefix);
+builder.Services.AddRateLimiter(options =>
+{
+	options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+	options.AddPolicy("PasswordLogin", context =>
+		RateLimitPartition.GetFixedWindowLimiter(
+			context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+			_ => new FixedWindowRateLimiterOptions
+			{
+				PermitLimit = 5,
+				Window = TimeSpan.FromMinutes(1),
+				QueueLimit = 0
+			}));
+});
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -93,6 +107,7 @@ app.UseRouting();
 app.UseWhen(context => context.GetEndpoint()?.RequestDelegate is not null, appBuilder =>
 {
 	appBuilder.UseStatusCodePages();
+	appBuilder.UseRateLimiter();
 	appBuilder.UseAuthentication();
 	appBuilder.UseAuthorization();
 });

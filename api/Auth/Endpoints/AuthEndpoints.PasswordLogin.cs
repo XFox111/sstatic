@@ -43,6 +43,7 @@ public static partial class AuthEndpoints
 
 			return Results.SignIn(principal);
 		})
+			.RequireRateLimiting("PasswordLogin")
 			.WithName("PasswordLogin")
 			.WithSummary("Log in using password")
 			.WithDescription("""
@@ -51,6 +52,7 @@ public static partial class AuthEndpoints
 			This endpoint is available only if administrator has enabled it.
 			""")
 			.WithProblem(StatusCodes.Status400BadRequest, "Incorrect username or password.")
+			.WithProblem(StatusCodes.Status429TooManyRequests, "Rate limit exceeded.")
 			.WithStatusCode(StatusCodes.Status200OK, "User successfully logged in.");
 }
 
