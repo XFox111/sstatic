@@ -111,26 +111,5 @@ public static class BuilderExtensions
 
 			options.NonceCookie.Name = "sstatic.oidc-nonce.";
 			options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-
-			static string GetRedirectUri(HttpRequest request, string uri)
-			{
-				if (uri.StartsWith("https") || !request.UsesHttps())
-					return uri;
-
-				return "https:" + uri[5..];
-			}
-
-			options.Events.OnRedirectToIdentityProvider = context =>
-			{
-				string redirectUri = context.ProtocolMessage.RedirectUri;
-				context.ProtocolMessage.RedirectUri = GetRedirectUri(context.Request, redirectUri);
-				return Task.CompletedTask;
-			};
-			options.Events.OnRedirectToIdentityProviderForSignOut = context =>
-			{
-				string redirectUri = context.ProtocolMessage.PostLogoutRedirectUri;
-				context.ProtocolMessage.PostLogoutRedirectUri = GetRedirectUri(context.Request, redirectUri);
-				return Task.CompletedTask;
-			};
 		});
 }
