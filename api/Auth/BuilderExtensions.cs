@@ -25,23 +25,22 @@ public static class BuilderExtensions
 
 		if (authConfig.Oidc is not null)
 		{
-			const string AuthenticationScheme = "DualAuthScheme";
+			const string authenticationScheme = "DualAuthScheme";
 
 			builder.Services.AddSingleton(authConfig.Oidc);
 			builder.Services
-				.AddAuthentication(AuthenticationScheme)
+				.AddAuthentication(authenticationScheme)
 				.AddCookieScheme(appPrefix)
 				.AddOpenIdScheme(authConfig.Oidc, appPrefix)
 				.AddBearerScheme(authConfig.Oidc)
-				.AddPolicyScheme(AuthenticationScheme, "Cookie or Bearer", options =>
+				.AddPolicyScheme(authenticationScheme, "Cookie or Bearer", options =>
 					options.ForwardDefaultSelector = context =>
 					{
 						string? authorizationHeader = context.Request.Headers.Authorization.FirstOrDefault();
 
-						if (authorizationHeader?.StartsWith("Bearer ") is true)
-							return JwtBearerDefaults.AuthenticationScheme;
-
-						return CookieAuthenticationDefaults.AuthenticationScheme;
+						return authorizationHeader?.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) is true
+							? JwtBearerDefaults.AuthenticationScheme
+							: CookieAuthenticationDefaults.AuthenticationScheme;
 					}
 				);
 		}
