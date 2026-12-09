@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc.Routing;
 
 namespace SStatic.Auth.Endpoints;
 
@@ -11,7 +13,7 @@ public static partial class AuthEndpoints
 			LinkGenerator linkGenerator
 		) =>
 		{
-			if (string.IsNullOrEmpty(redirect) || !Uri.IsWellFormedUriString(redirect, UriKind.Relative))
+			if (!RedirectHttpResult.IsLocalUrl(redirect))
 				redirect = linkGenerator.GetPathByName("GetUserInfo");
 
 			return Results.Challenge(new()
