@@ -592,9 +592,11 @@ export default function FilesProvider({ children }: React.PropsWithChildren): Re
 
 	function getUrl(file: FileDetails, download: boolean = false): string
 	{
+		const path: string = file.path.split(/[/\\]/).map(encodeURIComponent).join("/");
+
 		return download
-			? `${window.location.protocol}//${filesBaseUrl}${file.path}?download=true`
-			: `${window.location.protocol}//${filesBaseUrl}${file.path}`;
+			? `${window.location.protocol}//${filesBaseUrl}${path}?download=true`
+			: `${window.location.protocol}//${filesBaseUrl}${path}`;
 	}
 
 	function copyUrl(file: FileDetails): void
