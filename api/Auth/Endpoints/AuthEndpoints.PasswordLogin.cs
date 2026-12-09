@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using SStatic.Auth.Configuration;
 using SStatic.OpenApi;
 
@@ -12,27 +13,28 @@ public static partial class AuthEndpoints
 	private static RouteHandlerBuilder MapPasswordLoginEndpoint(this IEndpointRouteBuilder builder) =>
 		builder.MapPost("/login", (
 			[Description("Login request body")] LoginRequest request,
-			PasswordConfig authConfig
+			[FromServices] PasswordConfig? authConfig = default
 		) =>
 		{
+			if (authConfig is null)
+				return Results.Problem("Endpoint unavailable.", statusCode: StatusCodes.Status403Forbidden);
+
 			bool failed = false;
 
 			if (!authConfig.Username.Equals(request.Username, StringComparison.OrdinalIgnoreCase))
 				failed = true;
 
-			if (authConfig.Password is not null && !authConfig.Password.Equals(request.Password))
-				failed = true;
-
-			if (authConfig.PasswordHash is not null)
+			if (authConfig.Password is not null)
+				failed |= !authConfig.Password.Equals(request.Password);
+			else if (authConfig.PasswordHash is not null)
 			{
 				PasswordHasher<object> hasher = new();
-
-				if (hasher.VerifyHashedPassword(null!, authConfig.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
-					failed = true;
+				failed |= hasher.VerifyHashedPassword(null!, authConfig.PasswordHash, request.Password)
+					== PasswordVerificationResult.Failed;
 			}
 
 			if (failed)
-				return Results.Problem("Incorrect username or password.", statusCode: StatusCodes.Status400BadRequest);
+				return Results.Problem("Incorrect username or password.", statusCode: StatusCodes.Status401Unauthorized);
 
 			Claim[] claims = [
 				new Claim(ClaimTypes.NameIdentifier, authConfig.Username)
@@ -51,7 +53,8 @@ public static partial class AuthEndpoints
 			Only cookie-base authentication is available for this method.
 			This endpoint is available only if administrator has enabled it.
 			""")
-			.WithProblem(StatusCodes.Status400BadRequest, "Incorrect username or password.")
+			.WithProblem(StatusCodes.Status401Unauthorized, "Incorrect username or password.")
+			.WithProblem(StatusCodes.Status403Forbidden, "Password authentication is not available.")
 			.WithProblem(StatusCodes.Status429TooManyRequests, "Rate limit exceeded.")
 			.WithStatusCode(StatusCodes.Status200OK, "User successfully logged in.");
 }
