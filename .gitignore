@@ -1,2 +1,4 @@
 .env.local
 dotnet/
+*.ini
+!config.ini.example

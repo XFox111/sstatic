@@ -1,5 +1,9 @@
 services:
   app:
+    image: xfox111/sstatic:latest
     build:
       context: .
-    env_file: .env.local
+    volumes:
+      - ./config.ini:/app/config.ini:ro
+    ports:
+      - 8080:8080/tcp
