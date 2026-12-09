@@ -16,6 +16,7 @@ using SStatic.Shortener;
 using SStatic.Shortener.Middleware;
 using SStatic.StaticFiles;
 using SStatic.StaticFiles.Middleware;
+using SStatic.Services;
 
 if (args.FirstOrDefault()?.Equals("hash-password") ?? false)
 {
@@ -91,6 +92,10 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 				options.KnownIPNetworks.Add(network);
 });
 
+#if DEBUG
+builder.Services.AddHostedService<SpaDevelopmentServer>();
+#endif
+
 WebApplication app = builder.Build();
 
 // Perform database migration, if needed
@@ -113,7 +118,7 @@ app.UseWhen(context => context.GetEndpoint()?.RequestDelegate is not null, appBu
 });
 
 app.UseWithHost(appConfig.Host, appBuilder =>
-	appBuilder.UseSpaStaticFiles(appConfig.Prefix)
+	SpaMiddleware.UseSpaStaticFiles(appBuilder, appConfig.Prefix)
 );
 
 app.UseSharedStaticFiles();

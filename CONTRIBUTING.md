@@ -96,26 +96,19 @@ Following options are required to set up the project:
 
 See [Configuration](https://sstatic.xfox111.net/configuration) page for more information.
 
-`app/vite.config.ts`:
-
-```ts
-...
-const PROXY_HOST: string = "http://localhost:5141"; // Make sure that the port matches the port exposed by the API.
-...
-```
-
 #### 3. Running the project
 
-Following commands can be used to run the project:
+Following commands can be used to run the application:
 
 ```bash
-# Run the API
+# Run the app
 cd api && dotnet run
-# Run the frontend
-cd app && npm run dev
 # Run the docs website
 cd docs && npm run dev
 ```
+
+> [!NOTE]
+> Running backend in `Debug` configuration will automatically launch Vite development server
 
 ### Submitting a pull request
 
