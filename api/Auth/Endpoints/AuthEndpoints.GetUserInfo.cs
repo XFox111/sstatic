@@ -16,6 +16,7 @@ public static partial class AuthEndpoints
 				IdpAvatar: context.User.FindFirstValue("picture")
 			));
 		})
+			.RequireAuthorization()
 			.WithName("GetUserInfo")
 			.WithSummary("Get user information")
 			.WithDescription("Retrieve information about the authenticated user.")
