@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace SStatic.Auth.Endpoints;
 
@@ -10,7 +11,7 @@ public static partial class AuthEndpoints
 			LinkGenerator linkGenerator
 		) =>
 		{
-			if (string.IsNullOrEmpty(redirect) || !Uri.IsWellFormedUriString(redirect, UriKind.Relative))
+			if (!RedirectHttpResult.IsLocalUrl(redirect))
 				redirect = linkGenerator.GetPathByName("GetUserInfo");
 
 			return Results.SignOut(new()
