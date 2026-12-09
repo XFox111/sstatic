@@ -41,13 +41,6 @@ public class StatsService(
 		if (!analyticsProviders.Any())
 			return;
 
-		string scheme = request.UsesHttps() ? "https" : "http";
-
-		string ipAddress =
-			request.Headers["X-Real-IP"] != StringValues.Empty ? request.Headers["X-Real-IP"].ToString()
-			: request.Headers["X-Forwarded-For"] != StringValues.Empty ? request.Headers["X-Forwarded-For"].ToString()
-			: connection.RemoteIpAddress?.ToString() ?? string.Empty;
-
 		string? referer =
 			request.Headers.Referer != StringValues.Empty ? request.Headers.Referer.ToString()
 			: request.Headers.Origin != StringValues.Empty ? request.Headers.Origin.ToString()
@@ -68,9 +61,9 @@ public class StatsService(
 
 		VisitReport report = new(
 			Timestamp: DateTime.UtcNow,
-			VisitedUrl: $"{scheme}://{request.Host}{request.Path}",
+			VisitedUrl: $"{request.Scheme}://{request.Host}{request.Path}",
 			IsDeadLink: isDeadLink,
-			IpAddress: ipAddress,
+			IpAddress: connection.RemoteIpAddress?.ToString() ?? string.Empty,
 			UserAgent: request.Headers.UserAgent.ToString(),
 			Language: request.Headers.AcceptLanguage.FirstOrDefault()?.Split(',').FirstOrDefault(),
 			Referer: referer,

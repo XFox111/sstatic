@@ -31,21 +31,6 @@ public static class Utils
 	}
 
 	/// <summary>
-	/// Gets whether the request was made to an HTTPS endpoint.
-	/// </summary>
-	/// <param name="request"><see cref="HttpRequest"/> to check.</param>
-	/// <returns><c>true</c> if the request uses HTTPS, <c>false</c> otherwise.</returns>
-	/// <remarks>
-	/// Since the application may run behind a reverse-proxy,
-	/// this method also looks at forwarded headers (specifically, X-Forwarded-Proto and X-Forwarded-Scheme)
-	/// to determine whether the app is served under HTTPS.
-	/// </remarks>
-	public static bool UsesHttps(this HttpRequest request) =>
-		request.Scheme is "https" ||
-		request.Headers["X-Forwarded-Proto"].Contains("https") ||
-		request.Headers["X-Forwarded-Scheme"].Contains("https");
-
-	/// <summary>
 	/// Read password string from standard input, masking all input characters.
 	/// </summary>
 	/// <returns></returns>

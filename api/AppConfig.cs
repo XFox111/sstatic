@@ -26,6 +26,12 @@ public class AppConfig
 	public bool? EnableOpenApi { get; set; }
 
 	/// <summary>
+	/// List of CIDR ranges for allowed proxies. If empty, all proxies are allowed.
+	/// This is used to determine the original client IP address when the application is behind a reverse proxy.
+	/// </summary>
+	public string[] AllowedProxies { get; set; } = [];
+
+	/// <summary>
 	/// The connection string for the SQLite database.
 	/// </summary>
 	public string SqliteConnectionString => $"Data Source={Path.Combine(DataRoot, "db.sqlite")}";
