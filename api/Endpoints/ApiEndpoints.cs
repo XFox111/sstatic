@@ -20,6 +20,7 @@ public static partial class ApiEndpoints
 
 		group.MapHealth();
 		group.MapGetRuntimeInfo();
+		group.MapGetVersion();
 
 		group.MapLinkEndpoints();
 		group.MapTagEndpoints();
