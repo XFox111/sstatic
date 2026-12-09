@@ -1,0 +1,52 @@
+[Logging:LogLevel]
+Default = Information
+Microsoft.AspNetCore = Warning
+
+[App]
+DataRoot = /data
+Host = *
+Prefix = /
+EnableOpenApi =
+
+[App:Shortener]
+Host = *
+Prefix = /
+CaseInsensitiveSlugs = false
+DefaultSlugLength = 8
+
+[App:Files]
+Host = *
+Prefix = /
+MaxFileUploadSize = 0
+
+; [App:AllowedProxies]
+; 0 = 10.0.0.0/8
+; 1 = 192.168.0.0/16
+
+[Auth:Oidc]
+Configuration =
+ClientId =
+ClientSecret =
+
+; [Auth:Password]
+; Username =
+; Password =
+; PasswordHash =
+
+; [Analytics:Plausible]
+; Endpoint = https://plausible.io/api/event
+; DomainName =
+
+; [Analytics:GoogleAnalytics]
+; MeasurementId = G-XXXXXXXXXX
+; ApiSecret =
+; Endpoint = https://www.google-analytics.com/mp/collect
+
+; [Analytics:Webhook]
+; Endpoint =
+; Method = GET
+; BodyTemplateFile =
+
+; [Analytics:Webhook:Headers]
+; X-Test = true
+; X-URL = "{{url}}"
