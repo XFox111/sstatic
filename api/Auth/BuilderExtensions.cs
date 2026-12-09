@@ -1,6 +1,8 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using SStatic.Auth.Configuration;
 
 namespace SStatic.Auth;
@@ -82,9 +84,41 @@ public static class BuilderExtensions
 
 			options.LoginPath = Utils.CombineSegments(apiPrefix, "/auth/login");
 			options.ReturnUrlParameter = "redirect";
+			options.SlidingExpiration = true;
+			options.ExpireTimeSpan = TimeSpan.FromDays(30);
+
+			options.Cookie.HttpOnly = true;
+			options.Cookie.SameSite = SameSiteMode.Lax;
 			options.Cookie.Name = "sstatic.auth";
+			options.Cookie.IsEssential = true;
+
 			options.Events.OnRedirectToLogin = OnRedirectHandler;
 			options.Events.OnRedirectToAccessDenied = OnRedirectHandler;
+			options.Events.OnSigningIn = context =>
+			{
+				if (context.Principal is null)
+					return Task.CompletedTask;
+
+				List<Claim> claims = [];
+
+				if (context.Principal.FindFirst("sub") is Claim subClaim)
+					claims.Add(subClaim);
+				if (context.Principal.FindFirst("name") is Claim nameClaim)
+					claims.Add(nameClaim);
+				if (context.Principal.FindFirst("email") is Claim emailClaim)
+					claims.Add(emailClaim);
+				if (context.Principal.FindFirst("picture") is Claim pictureClaim)
+					claims.Add(pictureClaim);
+
+				foreach (ClaimsIdentity identity in context.Principal.Identities)
+					foreach (Claim claim in identity.Claims.ToArray())
+						identity.RemoveClaim(claim);
+
+				foreach (Claim claim in claims)
+					context.Principal.Identities.First().AddClaim(new(claim.Type, claim.Value));
+
+				return Task.CompletedTask;
+			};
 		});
 
 	private static AuthenticationBuilder AddBearerScheme(this AuthenticationBuilder builder, OidcConfig oidcConfig) =>
@@ -110,13 +144,15 @@ public static class BuilderExtensions
 			options.MetadataAddress = oidcConfig.Configuration;
 			options.ClientId = oidcConfig.ClientId;
 			options.ClientSecret = oidcConfig.ClientSecret;
+			options.UsePkce = true;
+			options.PushedAuthorizationBehavior = PushedAuthorizationBehavior.UseIfAvailable;
 
 			options.CallbackPath = Utils.CombineSegments(apiPrefix, "/auth/oidc-signin");
 			options.SignedOutCallbackPath = Utils.CombineSegments(apiPrefix, "/auth/oidc-logout");
 
 			options.ResponseType = "code";
 			options.GetClaimsFromUserInfoEndpoint = true;
-			options.SaveTokens = true;
+			options.MapInboundClaims = false;
 
 			options.Scope.Clear();
 			options.Scope.Add("openid");

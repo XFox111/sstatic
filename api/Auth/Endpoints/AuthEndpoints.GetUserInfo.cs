@@ -10,9 +10,9 @@ public static partial class AuthEndpoints
 		builder.MapGet("/user", async (HttpContext context) =>
 		{
 			return Results.Ok(new GetUserResponse(
-				Subject: context.User.FindFirstValue(ClaimTypes.NameIdentifier)!,
+				Subject: context.User.FindFirstValue("sub")!,
 				DisplayName: context.User.FindFirstValue("name"),
-				Email: context.User.FindFirstValue(ClaimTypes.Email),
+				Email: context.User.FindFirstValue("email"),
 				IdpAvatar: context.User.FindFirstValue("picture")
 			));
 		})
