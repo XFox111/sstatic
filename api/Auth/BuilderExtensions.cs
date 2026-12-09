@@ -25,6 +25,10 @@ public static class BuilderExtensions
 
 		if (authConfig.Oidc is not null)
 		{
+			if (string.IsNullOrEmpty(authConfig.Oidc.Configuration) ||
+				string.IsNullOrEmpty(authConfig.Oidc.ClientId))
+				throw new ArgumentException("OIDC configuration and client ID are required.");
+
 			const string authenticationScheme = "DualAuthScheme";
 
 			builder.Services.AddSingleton(authConfig.Oidc);
@@ -44,9 +48,17 @@ public static class BuilderExtensions
 					}
 				);
 		}
-
-		if (authConfig.Password is not null)
+		else if (authConfig.Password is not null)
 		{
+			if (string.IsNullOrEmpty(authConfig.Password.Username))
+				throw new ArgumentException("Password authentication username is required.");
+
+			if (authConfig.Password.Password is not null && authConfig.Password.PasswordHash is not null)
+				throw new ArgumentException("Configure either Password or PasswordHash, not both.");
+
+			if (authConfig.Password.Password is null && authConfig.Password.PasswordHash is null)
+				throw new ArgumentException("Password authentication requires either Password or PasswordHash.");
+
 			builder.Services.AddSingleton(authConfig.Password);
 
 			if (authConfig.Oidc is null)
@@ -54,6 +66,8 @@ public static class BuilderExtensions
 					.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
 					.AddCookieScheme(appPrefix);
 		}
+		else
+			throw new ArgumentException("Either password or OIDC authentication must be configured.");
 	}
 
 	private static AuthenticationBuilder AddCookieScheme(this AuthenticationBuilder builder, string apiPrefix) =>
