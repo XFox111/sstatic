@@ -10,7 +10,7 @@ public partial class SpaDevelopmentServer(
 	IHostEnvironment environment,
 	ILogger<SpaDevelopmentServer> logger,
 	AppConfig appConfig
-) : IHostedService, IDisposable
+) : IHostedService, IAsyncDisposable
 {
 	private Process? _process;
 	private bool _serverStarted;
@@ -23,6 +23,16 @@ public partial class SpaDevelopmentServer(
 				"SPA development server is intended to work in development mode only. Current environment: {EnvironmentName}",
 				environment.EnvironmentName
 			);
+
+		if (Debugger.IsAttached)
+		{
+			// If we start server when debugger is attached, once we hit "Stop", it will not gracefully terminate
+			// and will occupy port until we kill it. Seems to be valid only for VS Code though.
+			// See https://github.com/dotnet/vscode-csharp/issues/4533
+			logger.LogWarning("Detected attached debugger. Please start SPA server manually on port 5173");
+			Debugger.Break();
+			return;
+		}
 
 		string appPath = Path.GetFullPath(Path.Combine(environment.ContentRootPath, "..", "app"));
 
@@ -102,14 +112,15 @@ public partial class SpaDevelopmentServer(
 		StopProcessAsync(cancellationToken);
 
 	/// <inheritdoc/>
-	public void Dispose()
+	public async ValueTask DisposeAsync()
 	{
 		GC.SuppressFinalize(this);
-		StopProcessAsync().Wait();
+		await StopProcessAsync();
 	}
 
 	private async Task StopProcessAsync(CancellationToken cancellationToken = default)
 	{
+		logger.LogDebug("Stopping SPA server...");
 		Process? process = _process;
 		_process = null;
 
@@ -121,6 +132,8 @@ public partial class SpaDevelopmentServer(
 			process.Kill(entireProcessTree: true);
 			await process.WaitForExitAsync(cancellationToken);
 		}
+
+		logger.LogDebug("SPA server stopped");
 
 		process.Dispose();
 	}
