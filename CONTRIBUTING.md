@@ -103,12 +103,15 @@ Following commands can be used to run the application:
 ```bash
 # Run the app
 cd api && dotnet run
+# Run the frontend
+cd app && npm run dev -- --port 5173 --strictPort --base={APP_PREFIX}
 # Run the docs website
 cd docs && npm run dev
 ```
 
-> [!NOTE]
+> [!IMPORTANT]
 > Running backend in `Debug` configuration will automatically launch Vite development server
+> (unless a debugger is attached). Otherwise, you normally do not need to manually start Vite server.
 
 ### Submitting a pull request
 
