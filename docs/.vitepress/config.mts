@@ -25,16 +25,13 @@ export default defineConfig({
 		["meta", { property: "twitter:card", content: "summary_large_image" }]
 	],
 	markdown: {
-		config(md)
-		{
+		config(md) {
 			md.use(groupIconMdPlugin as any);
 			md.use(footnote);
 		}
 	},
 	vite: {
-		plugins: [
-			groupIconVitePlugin()
-		],
+		plugins: [groupIconVitePlugin()]
 	},
 	themeConfig: {
 		logo: {
@@ -45,7 +42,7 @@ export default defineConfig({
 			provider: "local"
 		},
 		editLink: {
-			pattern: 'https://github.com/xfox111/sstatic/edit/main/docs/:path'
+			pattern: "https://github.com/xfox111/sstatic/edit/main/docs/:path"
 		},
 		// https://vitepress.dev/reference/default-theme-config
 		nav: [
@@ -76,14 +73,14 @@ export default defineConfig({
 					{ text: "OpenID Connect", link: "/guides/openid-connect" },
 					{ text: "Analytics", link: "/guides/analytics" },
 					{ text: "REST API", link: "/guides/rest-api" },
-					{ text: "Healthcheck", link: "/guides/healthcheck" },
+					{ text: "Healthcheck", link: "/guides/healthcheck" }
 				]
 			},
 			{
 				text: "Reference",
 				items: [
 					{ text: "Route resolution", link: "/reference/routes" },
-					{ text: "robots.txt", link: "/reference/robots" },
+					{ text: "robots.txt", link: "/reference/robots" }
 				]
 			}
 		],
@@ -91,11 +88,10 @@ export default defineConfig({
 		socialLinks: [
 			{ icon: "github", link: "https://github.com/xfox111/sstatic" },
 			{ icon: "bluesky", link: "https://bsky.app/profile/xfox111.net" },
-			{ icon: "buymeacoffee", link: "https://buymeacoffee.com/xfox111" },
+			{ icon: "buymeacoffee", link: "https://buymeacoffee.com/xfox111" }
 		],
 
-		footer:
-		{
+		footer: {
 			message: "Released under the MIT License.",
 			copyright: `©${new Date().getFullYear()} Eugene Fox`
 		}

@@ -10,7 +10,8 @@ SStatic is a self-hosted URL shortener and static file server.
 - `Dockerfile` and `docker-compose.yml`: production image and local container setup.
 - `.github/workflows/`: pull request build and package workflows.
 
-Read `CONTRIBUTING.md` before changing code. Follow the issue and pull request requirements there, including the AI usage disclosure in the PR template.
+Read `CONTRIBUTING.md` before changing code. Follow the issue and pull request requirements there, including the AI
+usage disclosure in the PR template.
 
 ## Working with this repository
 
@@ -19,7 +20,8 @@ Read `CONTRIBUTING.md` before changing code. Follow the issue and pull request r
 - Keep changes scoped to the affected component. Do not rewrite generated or third-party content.
 - Do not commit secrets, local configuration, or runtime data.
 - Use existing APIs and helpers instead of duplicating shared behavior.
-- Preserve public routes, configuration keys, database behavior, and user-visible behavior unless a change explicitly requires otherwise.
+- Preserve public routes, configuration keys, database behavior, and user-visible behavior unless a change explicitly
+  requires otherwise.
 - Add or update documentation when configuration or behavior changes.
 
 ## Component instructions
@@ -59,7 +61,9 @@ docker build -t sstatic .
 
 Run the narrowest relevant validation first, then broader builds when a change crosses component boundaries.
 
-There is currently no automated test project in the repository. Do not claim tests passed unless a test command was actually run. For API changes, at minimum restore and build the solution; for frontend and docs changes, run the relevant build and lint commands.
+There is currently no automated test project in the repository. Do not claim tests passed unless a test command was
+actually run. For API changes, at minimum restore and build the solution; for frontend and docs changes, run the
+relevant build and lint commands.
 
 ## Generated and runtime files
 
@@ -81,4 +85,5 @@ Do not edit or include these unless they are the intentional deliverable:
 
 ## Pull requests
 
-Use Conventional Commits. Preserve the PR template structure and include issue resolution, a concise description, the required checklist, and an accurate AI usage disclosure.
+Use Conventional Commits. Preserve the PR template structure and include issue resolution, a concise description, the
+required checklist, and an accurate AI usage disclosure.

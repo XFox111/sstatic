@@ -4,8 +4,7 @@ import useFiles from "../hooks/useFiles";
 import { getDirectoriesFromPath } from "../utils";
 import PathBreadcrumbItem from "./PathBreadcrumbItem";
 
-export default function PathBreadcrumbs(props: BreadcrumbProps): React.ReactElement
-{
+export default function PathBreadcrumbs(props: BreadcrumbProps): React.ReactElement {
 	const { rootFolder, currentFolder } = useFiles();
 	const directories: DirectoryDetails[] = getDirectoriesFromPath(currentFolder, rootFolder).splice(1);
 
@@ -13,17 +12,18 @@ export default function PathBreadcrumbs(props: BreadcrumbProps): React.ReactElem
 		<Breadcrumb size="large" {...props}>
 			<PathBreadcrumbItem folder={rootFolder} key={rootFolder.path} />
 
-			{directories.map(folder =>
+			{directories.map((folder) => (
 				<Item folder={folder} key={folder.path} />
-			)}
+			))}
 		</Breadcrumb>
 	);
 }
 
-function Item(props: { folder: DirectoryDetails; }): React.ReactElement
-{
-	return <>
-		<BreadcrumbDivider />
-		<PathBreadcrumbItem folder={props.folder} />
-	</>;
+function Item(props: { folder: DirectoryDetails }): React.ReactElement {
+	return (
+		<>
+			<BreadcrumbDivider />
+			<PathBreadcrumbItem folder={props.folder} />
+		</>
+	);
 }

@@ -1,6 +1,5 @@
 import { createContext } from "react";
 
-
 export default createContext<ThemeContextType>(null!);
 
 export type ThemeContextType = {

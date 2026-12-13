@@ -43,8 +43,7 @@
  *   in custom container, badges, etc.
  * -------------------------------------------------------------------------- */
 
-:root
-{
+:root {
 	--vp-c-default-1: var(--vp-c-gray-1);
 	--vp-c-default-2: var(--vp-c-gray-2);
 	--vp-c-default-3: var(--vp-c-gray-3);
@@ -75,8 +74,7 @@
  * Component: Button
  * -------------------------------------------------------------------------- */
 
-:root
-{
+:root {
 	--vp-button-brand-border: transparent;
 	--vp-button-brand-text: var(--vp-c-white);
 	--vp-button-brand-bg: var(--vp-c-brand-3);
@@ -92,31 +90,22 @@
  * Component: Home
  * -------------------------------------------------------------------------- */
 
-:root
-{
+:root {
 	--vp-home-hero-name-color: transparent;
-	--vp-home-hero-name-background: -webkit-linear-gradient(120deg,
-			#ff7545 10%,
-			#479ef5);
+	--vp-home-hero-name-background: -webkit-linear-gradient(120deg, #ff7545 10%, #479ef5);
 
-	--vp-home-hero-image-background-image: linear-gradient(-45deg,
-			#bd5431 50%,
-			#479ef5 50%);
+	--vp-home-hero-image-background-image: linear-gradient(-45deg, #bd5431 50%, #479ef5 50%);
 	--vp-home-hero-image-filter: blur(44px);
 }
 
-@media (min-width: 640px)
-{
-	:root
-	{
+@media (min-width: 640px) {
+	:root {
 		--vp-home-hero-image-filter: blur(56px);
 	}
 }
 
-@media (min-width: 960px)
-{
-	:root
-	{
+@media (min-width: 960px) {
+	:root {
 		--vp-home-hero-image-filter: blur(68px);
 	}
 }
@@ -125,8 +114,7 @@
  * Component: Custom Block
  * -------------------------------------------------------------------------- */
 
-:root
-{
+:root {
 	--vp-custom-block-tip-border: transparent;
 	--vp-custom-block-tip-text: var(--vp-c-text-1);
 	--vp-custom-block-tip-bg: var(--vp-c-brand-soft);
@@ -137,26 +125,22 @@
  * Component: Algolia
  * -------------------------------------------------------------------------- */
 
-.DocSearch
-{
+.DocSearch {
 	--docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
-.badges
-{
+.badges {
 	display: flex;
 	gap: 6px;
 	flex-wrap: wrap;
 }
 
 /* Hide dark-mode images by default in light mode */
-html:not(.dark) .dark-only
-{
+html:not(.dark) .dark-only {
 	display: none;
 }
 
 /* Hide light-mode images when dark mode is active */
-html.dark .light-only
-{
+html.dark .light-only {
 	display: none;
 }

@@ -1,28 +1,24 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_LoginPage = makeStyles({
-	main:
-	{
+	main: {
 		minHeight: "100vh",
 		display: "flex",
 		flexFlow: "column"
 	},
-	header:
-	{
+	header: {
 		display: "flex",
 		justifyContent: "flex-end",
 		padding: `${tokens.spacingVerticalMNudge} ${tokens.spacingHorizontalL}`,
 		paddingRight: `calc(100% - env(titlebar-area-width, 100%) + ${tokens.spacingHorizontalL})`,
 		"app-region": "drag"
 	},
-	headerContent:
-	{
+	headerContent: {
 		display: "flex",
 		gap: tokens.spacingHorizontalS,
 		"app-region": "none"
 	},
-	content:
-	{
+	content: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "center",
@@ -32,29 +28,24 @@ export const useStyles_LoginPage = makeStyles({
 		gap: tokens.spacingVerticalL,
 		padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,
 
-		"& a":
-		{
+		"& a": {
 			whiteSpace: "nowrap"
 		}
 	},
-	logo:
-	{
+	logo: {
 		height: "128px"
 	},
-	footer:
-	{
+	footer: {
 		display: "flex",
 		justifyContent: "flex-end",
 		alignItems: "end"
 	},
-	footerContent:
-	{
+	footerContent: {
 		position: "relative",
 		width: "100%",
 		maxWidth: "400px"
 	},
-	footerText:
-	{
+	footerText: {
 		position: "absolute",
 		top: "24px",
 		left: "72px"

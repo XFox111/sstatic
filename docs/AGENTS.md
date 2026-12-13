@@ -26,4 +26,5 @@ npm run build
 npm run preview
 ```
 
-Do not commit `docs/node_modules/`, `docs/.vitepress/dist/`, or `docs/.vitepress/cache/`. Commit `package-lock.json` only for intentional dependency changes.
+Do not commit `docs/node_modules/`, `docs/.vitepress/dist/`, or `docs/.vitepress/cache/`. Commit `package-lock.json`
+only for intentional dependency changes.

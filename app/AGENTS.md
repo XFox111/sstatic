@@ -8,7 +8,8 @@ Scope: the React admin PWA under `app/`.
 - `src/App.tsx` owns top-level routing and application composition.
 - `src/api/` contains typed HTTP helpers and endpoint wrappers.
 - `src/components/`, `src/dialogs/`, `src/pages/`, and `src/providers/` contain shared UI.
-- `src/files/` and `src/shortener/` contain feature modules, including feature-local contexts, hooks, providers, and utilities.
+- `src/files/` and `src/shortener/` contain feature modules, including feature-local contexts, hooks, providers, and
+  utilities.
 - `src/hooks/`, `src/contexts/`, and `src/utils/` contain shared application logic.
 - `public/` contains static PWA assets.
 
@@ -16,7 +17,8 @@ Scope: the React admin PWA under `app/`.
 
 - Follow the surrounding tab-indented, double-quoted, semicolon-terminated style.
 - Use React function components and existing context/provider patterns.
-- Keep feature-specific logic under `src/files/` or `src/shortener/`; use shared directories only for genuinely shared behavior.
+- Keep feature-specific logic under `src/files/` or `src/shortener/`; use shared directories only for genuinely shared
+  behavior.
 - Preserve the `ApiResponse<T>` tuple conventions exposed by `src/api/api.ts`.
 - Use existing UI components and Fluent UI patterns rather than introducing a parallel design system.
 - Prefer existing hooks and utilities before adding state or duplicate transformations.

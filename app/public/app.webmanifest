@@ -70,7 +70,11 @@
 			"url": "./files?source=pwa",
 			"name": "Static files",
 			"icons": [
-				{ "src": "./assets/ic_fluent_document_link_24_regular.svg", "sizes": "192x192", "type": "image/svg+xml" }
+				{
+					"src": "./assets/ic_fluent_document_link_24_regular.svg",
+					"sizes": "192x192",
+					"type": "image/svg+xml"
+				}
 			],
 			"short_name": "Files",
 			"description": "Manage your public files"

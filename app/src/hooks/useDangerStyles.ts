@@ -1,51 +1,40 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useDangerStyles = makeStyles({
-	menuItem:
-	{
+	menuItem: {
 		color: tokens.colorStatusDangerForeground1 + " !important",
 
-		"& .fui-MenuItem__icon":
-		{
+		"& .fui-MenuItem__icon": {
 			color: tokens.colorStatusDangerForeground1 + " !important"
 		}
 	},
-	buttonPrimary:
-	{
-		"&:not([disabled])":
-		{
+	buttonPrimary: {
+		"&:not([disabled])": {
 			backgroundColor: tokens.colorStatusDangerBackground3,
 			color: tokens.colorNeutralForegroundStaticInverted,
 
-			"&:hover":
-			{
+			"&:hover": {
 				backgroundColor: tokens.colorStatusDangerBackground3Hover,
 
-				"&:active":
-				{
+				"&:active": {
 					backgroundColor: tokens.colorStatusDangerBackground3Pressed
 				}
 			}
 		}
 	},
-	buttonSubtle:
-	{
-		"&:not([disabled])":
-		{
+	buttonSubtle: {
+		"&:not([disabled])": {
 			color: tokens.colorStatusDangerForeground1,
 
-			"&:hover":
-			{
+			"&:hover": {
 				color: tokens.colorStatusDangerForeground2,
 
-				"&:active":
-				{
+				"&:active": {
 					color: tokens.colorStatusDangerForeground3
 				}
 			},
 
-			"& .fui-Button__icon":
-			{
+			"& .fui-Button__icon": {
 				color: tokens.colorStatusDangerForeground1 + " !important"
 			}
 		}

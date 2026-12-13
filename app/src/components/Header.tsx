@@ -8,8 +8,7 @@ import NavigationMenu from "./NavigationMenu";
 import UserCard from "./UserCard";
 import useTheme from "../hooks/useTheme";
 
-export default function Header(): React.ReactElement
-{
+export default function Header(): React.ReactElement {
 	const { isDark } = useTheme();
 	const { enableOpenApi } = useRuntimeInfo();
 	const hideNavigation = useMediaQuery("(max-width: 800px)");
@@ -20,23 +19,24 @@ export default function Header(): React.ReactElement
 		<UserInfoProvider>
 			<header className={cls.header}>
 				<div className={cls.titleContainer}>
-					{hideNavigation &&
-						<DrawerMenu className={mergeClasses(cls.drawerButton, cls.noDragArea)} />
-					}
-					<img src={ "./logo.svg" + (isDark ? "#dark" : "#light") } alt="" className={cls.logo} draggable={false} />
-					<Title1 as="h1" className={cls.title}>sstatic</Title1>
+					{hideNavigation && <DrawerMenu className={mergeClasses(cls.drawerButton, cls.noDragArea)} />}
+					<img
+						src={"./logo.svg" + (isDark ? "#dark" : "#light")}
+						alt=""
+						className={cls.logo}
+						draggable={false}
+					/>
+					<Title1 as="h1" className={cls.title}>
+						sstatic
+					</Title1>
 				</div>
 
 				<div className={cls.navigationContainer}>
-					{!hideNavigation &&
-						<NavigationMenu className={cls.noDragArea} />
-					}
+					{!hideNavigation && <NavigationMenu className={cls.noDragArea} />}
 				</div>
 
 				<div className={mergeClasses(cls.container, cls.noDragArea)}>
-					{!hideNavigation && enableOpenApi &&
-						<ApiDocsButton />
-					}
+					{!hideNavigation && enableOpenApi && <ApiDocsButton />}
 					<UserCard hideUserInfo={simplifyNavigation} />
 				</div>
 			</header>
@@ -45,8 +45,7 @@ export default function Header(): React.ReactElement
 }
 
 const useStyles = makeStyles({
-	header:
-	{
+	header: {
 		display: "flex",
 		height: "64px",
 		boxSizing: "border-box",
@@ -57,41 +56,34 @@ const useStyles = makeStyles({
 		paddingRight: `calc(100% - env(titlebar-area-width, 100%) - env(titlebar-area-x, 0px) + ${tokens.spacingHorizontalL})`,
 		paddingLeft: `calc(env(titlebar-area-x, 0px) + ${tokens.spacingHorizontalL})`
 	},
-	titleContainer:
-	{
+	titleContainer: {
 		display: "flex",
 		gap: tokens.spacingHorizontalS,
 		height: "100%",
 		alignItems: "flex-end"
 	},
-	logo:
-	{
+	logo: {
 		height: "38px"
 	},
-	title:
-	{
+	title: {
 		margin: 0,
 		marginTop: "-4px",
-		alignSelf: "center",
+		alignSelf: "center"
 	},
-	navigationContainer:
-	{
+	navigationContainer: {
 		display: "flex",
 		alignItems: "center",
 		flexGrow: 1
 	},
-	container:
-	{
+	container: {
 		display: "flex",
 		gap: tokens.spacingHorizontalMNudge,
 		alignItems: "center"
 	},
-	noDragArea:
-	{
+	noDragArea: {
 		"app-region": "none"
 	},
-	drawerButton:
-	{
+	drawerButton: {
 		alignSelf: "center"
 	}
 });

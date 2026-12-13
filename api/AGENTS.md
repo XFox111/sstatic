@@ -7,7 +7,8 @@ Scope: the ASP.NET Core application under `api/`.
 - `Program.cs` wires configuration, middleware, database, authentication, OpenAPI, and feature modules.
 - Feature folders are organized by domain: `Auth/`, `Shortener/`, `StaticFiles/`, and `Analytics/`.
 - `DatabaseContext.cs` contains EF Core entities and configuration.
-- `Migrations/` contains database migrations; use `dotnet ef migrations add <Name>` only for an intentional schema change.
+- `Migrations/` contains database migrations; use `dotnet ef migrations add <Name>` only for an intentional schema
+  change.
 - Minimal API endpoints are grouped as static/partial endpoint classes.
 - `OpenApi/` contains metadata and operation transformation behavior.
 - `Middleware/` and feature middleware folders contain request pipeline behavior.
@@ -18,7 +19,8 @@ Scope: the ASP.NET Core application under `api/`.
 - Target nullable reference types and implicit usings are enabled.
 - Prefer explicit types for locals and parameters when the surrounding code does.
 - Use file-scoped namespaces and domain-based folder namespaces.
-- Keep endpoint mapping in endpoint classes and split each operation into a partial `.cs` file when following an existing feature pattern.
+- Keep endpoint mapping in endpoint classes and split each operation into a partial `.cs` file when following an
+  existing feature pattern.
 - Put request/response types near their endpoints or feature area.
 - Preserve JSON snake-case enum serialization and existing HTTP problem/validation response conventions.
 - Apply authorization and host constraints consistently with existing endpoint groups.
@@ -49,4 +51,5 @@ dotnet format api/SStatic.slnx --verify-no-changes
 
 Use `dotnet format api/SStatic.slnx` to apply the repository formatter.
 
-For endpoint behavior, start the API and use the development configuration or an intentional local request. Do not use runtime data as test fixtures without isolating it.
+For endpoint behavior, start the API and use the development configuration or an intentional local request. Do not use
+runtime data as test fixtures without isolating it.

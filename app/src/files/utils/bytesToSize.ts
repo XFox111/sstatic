@@ -1,7 +1,5 @@
-export default function bytesToSize(bytes: number): string
-{
-	if (bytes === 0)
-		return "0 Bytes";
+export default function bytesToSize(bytes: number): string {
+	if (bytes === 0) return "0 Bytes";
 
 	const k = 1024;
 	const sizes = ["Bytes", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB"];

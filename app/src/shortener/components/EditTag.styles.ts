@@ -1,12 +1,10 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_EditTag = makeStyles({
-	tag_media:
-	{
+	tag_media: {
 		paddingLeft: 0
 	},
-	badge:
-	{
+	badge: {
 		cursor: "pointer",
 		width: "32px",
 		height: "32px",
@@ -14,26 +12,22 @@ export const useStyles_EditTag = makeStyles({
 		margin: "-1px",
 		border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke1}`
 	},
-	colorInput:
-	{
+	colorInput: {
 		width: "0px",
 		height: "0px",
 		border: "none",
-		padding: "0px",
+		padding: "0px"
 	},
-	secondaryButton:
-	{
+	secondaryButton: {
 		borderRadius: 0,
 		borderRight: "none"
 	},
-	secondaryButton_disabled:
-	{
+	secondaryButton_disabled: {
 		backgroundColor: `${tokens.colorNeutralBackground1} !important`,
 		color: `${tokens.colorNeutralForegroundDisabled} !important`,
 		cursor: "not-allowed !important"
 	},
-	input:
-	{
+	input: {
 		backgroundColor: "transparent",
 		border: "none",
 		outline: "none",

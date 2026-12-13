@@ -18,11 +18,13 @@ sstatic is a simple self-hosted URL shortener and a file server. A perfect compa
 <img src="https://static.xfox111.net/projects/sstatic/sstatic-light.webp" alt="" class="light-only" />
 
 ## Features
+
 - **Personalized URL shortener**: Create short links on your personal domain with a simple and easy-to-use interface
 - **Static file server**: Want to share your work with the world? Serve your static files in a few clicks
 - **Multi-domain support**: Serve your short links and static files on different domains with a single sstatic instance
 - **OIDC support out of the box**: Already have an identity provider? sstatic can integrate with it easily
-- **Bring your own analytics**: sstatic integrates with several popular analytics providers (including open source ones) to help you better understand your users
+- **Bring your own analytics**: sstatic integrates with several popular analytics providers (including open source ones)
+  to help you better understand your users
 - **Built with Docker**: Deploy sstatic in a few minutes with Docker and Docker Compose
 - PWA application
 - Fully documented REST API for integration with other applications
@@ -41,12 +43,15 @@ docker run -d --name sstatic \
     xfox111/sstatic:latest
 ```
 
-This command will start sstatic on port `8080` with the username `admin` and password `admin` for authentication. You can access the application at `http://localhost:8080`.
+This command will start sstatic on port `8080` with the username `admin` and password `admin` for authentication. You
+can access the application at `http://localhost:8080`.
 
+<!-- prettier-ignore -->
 > [!CAUTION]
 > The above command is for testing purposes only. Do not use in production!
 
-Visit the [Installation](/get-started/installation) page for instructions on how to deploy production-ready sstatic instance.
+Visit the [Installation](/get-started/installation) page for instructions on how to deploy production-ready sstatic
+instance.
 
 ## Screenshots
 
@@ -73,11 +78,14 @@ Visit the [Installation](/get-started/installation) page for instructions on how
 </div>
 
 There are many ways in which you can participate in the project, for example:
-- [Submit bugs and feature requests](https://github.com/xfox111/sstatic/issues), and help us verify as they are checked in
+
+- [Submit bugs and feature requests](https://github.com/xfox111/sstatic/issues), and help us verify as they are checked
+  in
 - Review [source code changes](https://github.com/xfox111/sstatic/pulls)
 - Review documentation and make pull requests for anything from typos to new content
 
-If you are interested in fixing issues and contributing directly to the code base, please refer to the [Contribution Guidelines](https://github.com/XFox111/sstatic/blob/main/CONTRIBUTING.md)
+If you are interested in fixing issues and contributing directly to the code base, please refer to the
+[Contribution Guidelines](https://github.com/XFox111/sstatic/blob/main/CONTRIBUTING.md)
 
 ---
 

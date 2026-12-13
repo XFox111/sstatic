@@ -13,11 +13,13 @@
 A simple self-hosted URL shortener and a file server.
 
 ## Features
+
 - **Personalized URL shortener**: Create short links on your personal domain with a simple and easy-to-use interface
 - **Static file server**: Want to share your work with the world? Serve your static files in a few clicks
 - **Multi-domain support**: Serve your short links and static files on different domains with a single sstatic instance
 - **OIDC support out of the box**: Already have an identity provider? sstatic can integrate with it easily
-- **Bring your own analytics**: sstatic integrates with several popular analytics providers (including open source ones) to help you better understand your users
+- **Bring your own analytics**: sstatic integrates with several popular analytics providers (including open source ones)
+  to help you better understand your users
 - **Built with Docker**: Deploy sstatic in a few minutes with Docker and Docker Compose
 - PWA application
 - Built-in `robots.txt` to prevent indexing and AI usage
@@ -33,11 +35,14 @@ Visit the [Getting Started](https://sstatic.xfox111.net/get-started) page for in
 [![GitHub repo size](https://img.shields.io/github/repo-size/xfox111/sstatic?label=repo%20size)](https://github.com/xfox111/sstatic)
 
 There are many ways in which you can participate in the project, for example:
-- [Submit bugs and feature requests](https://github.com/xfox111/sstatic/issues), and help us verify as they are checked in
+
+- [Submit bugs and feature requests](https://github.com/xfox111/sstatic/issues), and help us verify as they are checked
+  in
 - Review [source code changes](https://github.com/xfox111/sstatic/pulls)
 - Review documentation and make pull requests for anything from typos to new content
 
-If you are interested in fixing issues and contributing directly to the code base, please refer to the [Contribution Guidelines](https://github.com/XFox111/sstatic/blob/main/CONTRIBUTING.md)
+If you are interested in fixing issues and contributing directly to the code base, please refer to the
+[Contribution Guidelines](https://github.com/XFox111/sstatic/blob/main/CONTRIBUTING.md)
 
 ---
 

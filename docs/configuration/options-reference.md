@@ -10,14 +10,17 @@ This page contains all configuration options for sstatic.
 
 - **Type:** `Object`
 
-Log level configurations for the sstatic app and its individual components. Refer to [Configure logging](https://learn.microsoft.com/aspnet/core/fundamentals/logging/#configure-logging) for more information.
+Log level configurations for the sstatic app and its individual components. Refer to
+[Configure logging](https://learn.microsoft.com/aspnet/core/fundamentals/logging/#configure-logging) for more
+information.
 
 #### `App:DataRoot`
 
 - **Type:** `Path`
 - **Default value:** `/data`
 
-Directory used for sstatic's persistent data. The SQLite database is stored here, along with uploaded files and the shortener's link files.
+Directory used for sstatic's persistent data. The SQLite database is stored here, along with uploaded files and the
+shortener's link files.
 
 ---
 
@@ -35,7 +38,8 @@ Host name or pattern that serves the admin application and its API. Use `*` to s
 - **Type:** `Path`
 - **Default value:** `/`
 
-URL path prefix for the admin application and its API routes. When set, sstatic admin app will be served under that path (e.g. `/admin/`).
+URL path prefix for the admin application and its API routes. When set, sstatic admin app will be served under that path
+(e.g. `/admin/`).
 
 ---
 
@@ -55,7 +59,9 @@ Enables or disables the OpenAPI specification and Scalar endpoints.
 - **Type:** `CIDR[]`
 - **Default value:** `[]`
 
-CIDR ranges of trusted reverse proxies. Forwarded headers from these proxy addresses can be used to determine the original request details, including the client IP address. If no ranges are configured, the app will trust headers from any source.
+CIDR ranges of trusted reverse proxies. Forwarded headers from these proxy addresses can be used to determine the
+original request details, including the client IP address. If no ranges are configured, the app will trust headers from
+any source.
 
 ---
 
@@ -84,8 +90,11 @@ URL path prefix for short links. For example, `/s` makes a slug such as `abc123`
 - **Type:** `boolean`
 - **Default value:** `false`
 
-Whether short-link slugs are matched without regard to letter case. When enabled, differently cased versions of a slug resolve to the same link (e.g. `https://example.com/s/my-profile` and `https://example.com/s/MY-PROFILE` would resolve to the same URL).
+Whether short-link slugs are matched without regard to letter case. When enabled, differently cased versions of a slug
+resolve to the same link (e.g. `https://example.com/s/my-profile` and `https://example.com/s/MY-PROFILE` would resolve
+to the same URL).
 
+<!-- prettier-ignore -->
 > [!IMPORTANT]
 > Even when `CaseInsensitiveSlugs` is set to `false`, creating the same slug with different casing will result in duplicate error.
 
@@ -116,7 +125,8 @@ Host name or pattern on which static files are served. Use `*` to serve them for
 - **Type:** `Path`
 - **Default value:** `/`
 
-URL path prefix for serving uploaded files. For example, `/static` makes a file `presentation.pdf` available at `/static/presentation.pdf`.
+URL path prefix for serving uploaded files. For example, `/static` makes a file `presentation.pdf` available at
+`/static/presentation.pdf`.
 
 ---
 
@@ -131,13 +141,15 @@ Maximum uploaded file size in bytes.
 
 ### OpenID Connect configuration
 
-Configure this section to use an OpenID Connect provider for sign-in. When configured, sstatic ignores password configuration.
+Configure this section to use an OpenID Connect provider for sign-in. When configured, sstatic ignores password
+configuration.
 
 #### `Auth:Oidc:Configuration`
 
 - **Type:** `URL`
 
-URL of the provider's OpenID Connect metadata document, commonly its `/.well-known/openid-configuration` endpoint. sstatic uses it to discover the provider's authorization and token endpoints and signing keys.
+URL of the provider's OpenID Connect metadata document, commonly its `/.well-known/openid-configuration` endpoint.
+sstatic uses it to discover the provider's authorization and token endpoints and signing keys.
 
 ---
 
@@ -159,7 +171,8 @@ Client secret assigned to sstatic by the OpenID Connect provider.
 
 ### Password configuration
 
-Use this section when authenticating with a username and password instead of OIDC. Configure either `Password` or `PasswordHash`, not both.
+Use this section when authenticating with a username and password instead of OIDC. Configure either `Password` or
+`PasswordHash`, not both.
 
 #### `Auth:Password:Username`
 
@@ -173,7 +186,8 @@ Username accepted by the password sign-in form.
 
 - **Type:** `string`
 
-Plain-text password accepted by the password sign-in form. Prefer `PasswordHash` so the stored configuration does not contain the password itself.
+Plain-text password accepted by the password sign-in form. Prefer `PasswordHash` so the stored configuration does not
+contain the password itself.
 
 ---
 
@@ -185,7 +199,8 @@ Password hash used to verify sign-in attempts. See [Installation](/get-started/i
 
 ## Analytics configuration
 
-Each configured provider reports visits to its corresponding analytics service. Configure only the providers you want to use.
+Each configured provider reports visits to its corresponding analytics service. Configure only the providers you want to
+use.
 
 ### Google Analytics
 
@@ -194,7 +209,8 @@ Each configured provider reports visits to its corresponding analytics service. 
 - **Type:** `URL`
 - **Default value:** `https://www.google-analytics.com/mp/collect`
 
-Google Analytics Measurement Protocol collection URL. Change this when sending events through a regional or proxy endpoint.
+Google Analytics Measurement Protocol collection URL. Change this when sending events through a regional or proxy
+endpoint.
 
 ---
 
@@ -202,7 +218,8 @@ Google Analytics Measurement Protocol collection URL. Change this when sending e
 
 - **Type:** `string`
 
-Google Analytics 4 measurement ID for the property that should receive visit events, typically in the form `G-XXXXXXXXXX`.
+Google Analytics 4 measurement ID for the property that should receive visit events, typically in the form
+`G-XXXXXXXXXX`.
 
 ---
 
@@ -239,7 +256,8 @@ Domain name configured in Plausible for the site whose statistics should receive
 
 - **Type:** `URL`
 
-URL to call for each visit report. The URL is rendered as a Scriban template and can contain template variables. See [Webhook](/guides/analytics#webhook).
+URL to call for each visit report. The URL is rendered as a Scriban template and can contain template variables. See
+[Webhook](/guides/analytics#webhook).
 
 ---
 
@@ -258,6 +276,7 @@ HTTP method used for the webhook request. Use a method appropriate for the recei
 
 Path to a file containing a Scriban template for the request body. See [Webhook](/guides/analytics#webhook).
 
+<!-- prettier-ignore -->
 > [!NOTE]
 > Configuring `GET` webhook with body, or non-`GET` webhook without body will produce a warning.
 
@@ -267,13 +286,15 @@ Path to a file containing a Scriban template for the request body. See [Webhook]
 
 - **Type:** `Dictionary<string, string>`
 
-Additional HTTP request headers sent to the webhook. Header values are rendered as Scriban templates and can use template variables. See [Webhook](/guides/analytics#webhook).
+Additional HTTP request headers sent to the webhook. Header values are rendered as Scriban templates and can use
+template variables. See [Webhook](/guides/analytics#webhook).
 
 ## Data types
 
 ### `Path`
 
-A file-system path or URL path, depending on the option. Should not contain host or query parts. May be absolute or relative path (not recommended). Trailing slash (`/`) is optional. Leading slash (`/`) is optional for URL paths.
+A file-system path or URL path, depending on the option. Should not contain host or query parts. May be absolute or
+relative path (not recommended). Trailing slash (`/`) is optional. Leading slash (`/`) is optional for URL paths.
 
 ### `HostString`
 
@@ -286,7 +307,8 @@ A host name, optionally with a port. May contain wildcards (`*`). The value `*` 
 
 ### `CIDR`
 
-A network address written in CIDR notation: an IP address followed by `/` and the prefix length, such as `192.168.1.0/24`.
+A network address written in CIDR notation: an IP address followed by `/` and the prefix length, such as
+`192.168.1.0/24`.
 
 ### `HttpMethod`
 

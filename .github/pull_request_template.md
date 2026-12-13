@@ -5,10 +5,13 @@
 Resolves: #issue_number
 
 # Description
+
 <!-- A brief description of the changes made in this pull request. -->
 
 ## Checklist
+
 <!-- All three are required to be checked before submitting a pull request. -->
+
 - [ ] I have been assigned to this issue
 - [ ] I have read the [Contributing Guidelines](CONTRIBUTING.md)
 - [ ] I have read the [Code of Conduct](CODE_OF_CONDUCT.md)

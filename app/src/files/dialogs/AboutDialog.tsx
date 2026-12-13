@@ -1,4 +1,20 @@
-import { Button, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, Link, makeStyles, Table, TableBody, TableCell, TableHeaderCell, TableRow, tokens, Tooltip } from "@fluentui/react-components";
+import {
+	Button,
+	DialogActions,
+	DialogBody,
+	DialogContent,
+	DialogSurface,
+	DialogTitle,
+	Link,
+	makeStyles,
+	Table,
+	TableBody,
+	TableCell,
+	TableHeaderCell,
+	TableRow,
+	tokens,
+	Tooltip
+} from "@fluentui/react-components";
 import { ArrowDownload20Regular, bundleIcon, Copy16Filled, Copy16Regular, Open20Regular } from "@fluentui/react-icons";
 import type { DirectoryChild } from "../../api";
 import type { DialogProps } from "../../contexts/DialogContext";
@@ -7,8 +23,7 @@ import { getRelativeTime } from "../../utils";
 import useFiles from "../hooks/useFiles";
 import { bytesToSize } from "../utils";
 
-export default function AboutDialog({ item, close }: DialogProps<AboutDialogProps>): React.ReactElement
-{
+export default function AboutDialog({ item, close }: DialogProps<AboutDialogProps>): React.ReactElement {
 	const { filesBaseUrl } = useRuntimeInfo();
 	const files = useFiles();
 
@@ -33,7 +48,7 @@ export default function AboutDialog({ item, close }: DialogProps<AboutDialogProp
 								<TableHeaderCell>Location</TableHeaderCell>
 								<TableCell>{item.path}</TableCell>
 							</TableRow>
-							{item.type === "file" &&
+							{item.type === "file" && (
 								<>
 									<TableRow>
 										<TableHeaderCell>File type</TableHeaderCell>
@@ -44,12 +59,11 @@ export default function AboutDialog({ item, close }: DialogProps<AboutDialogProp
 										<TableCell>
 											{item.size > 1024
 												? `${bytesToSize(item.size)} (${item.size} Bytes)`
-												: `${item.size} Bytes`
-											}
+												: `${item.size} Bytes`}
 										</TableCell>
 									</TableRow>
 								</>
-							}
+							)}
 							{/* FIXME: https://github.com/dotnet/runtime/pull/132144 */}
 							{/* <TableRow>
 								<TableHeaderCell>Created</TableHeaderCell>
@@ -63,39 +77,45 @@ export default function AboutDialog({ item, close }: DialogProps<AboutDialogProp
 									{new Date(item.updatedAt).toLocaleString()} ({getRelativeTime(item.updatedAt)})
 								</TableCell>
 							</TableRow>
-							{item.type === "file" &&
+							{item.type === "file" && (
 								<TableRow>
 									<TableHeaderCell>Static link</TableHeaderCell>
 									<TableCell className={cls.linkCell}>
 										<Link href={files.getUrl(item)} target="_blank">
-											{filesBaseUrl}{item.path}
+											{filesBaseUrl}
+											{item.path}
 										</Link>
 										<Tooltip relationship="label" content="Copy link">
-											<Button appearance="subtle" size="small" icon={<CopyIconSmall />}
+											<Button
+												appearance="subtle"
+												size="small"
+												icon={<CopyIconSmall />}
 												onClick={() => files.copyUrl(item)}
 											/>
 										</Tooltip>
 									</TableCell>
 								</TableRow>
-							}
+							)}
 						</TableBody>
 					</Table>
 				</DialogContent>
 				<DialogActions>
-					{item.type === "file" &&
+					{item.type === "file" && (
 						<>
 							<Tooltip relationship="label" content="Download">
-								<Button appearance="subtle" icon={<ArrowDownload20Regular />}
-									as="a" href={files.getUrl(item, true)} target="_blank"
+								<Button
+									appearance="subtle"
+									icon={<ArrowDownload20Regular />}
+									as="a"
+									href={files.getUrl(item, true)}
+									target="_blank"
 								/>
 							</Tooltip>
-							<Button icon={<Open20Regular />}
-								as="a" href={files.getUrl(item)} target="_blank"
-							>
+							<Button icon={<Open20Regular />} as="a" href={files.getUrl(item)} target="_blank">
 								Open file
 							</Button>
 						</>
-					}
+					)}
 					<Button appearance="primary" onClick={() => close()}>
 						Close
 					</Button>
@@ -106,16 +126,13 @@ export default function AboutDialog({ item, close }: DialogProps<AboutDialogProp
 }
 
 const useStyles = makeStyles({
-	table:
-	{
-		"& th":
-		{
+	table: {
+		"& th": {
 			width: "100px",
 			fontWeight: tokens.fontWeightSemibold
 		}
 	},
-	linkCell:
-	{
+	linkCell: {
 		minHeight: "32px",
 		display: "flex",
 		gap: tokens.spacingHorizontalXS,
@@ -125,7 +142,6 @@ const useStyles = makeStyles({
 
 const CopyIconSmall = bundleIcon(Copy16Filled, Copy16Regular);
 
-export type AboutDialogProps =
-	{
-		item: DirectoryChild;
-	};
+export type AboutDialogProps = {
+	item: DirectoryChild;
+};

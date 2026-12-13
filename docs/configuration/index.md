@@ -13,7 +13,8 @@ sstatic can be configured with environment variables, `appsettings.json`, or `co
 
 Last applied options will take precedence (i.e. environment variables will override file configs).
 
-You can pick any of these, or use a combination of multiple. This page will help you understand how configuration works in sstatic.
+You can pick any of these, or use a combination of multiple. This page will help you understand how configuration works
+in sstatic.
 
 ## Binding configuration file
 
@@ -22,24 +23,27 @@ If you chose to use a configuration file, you can bind it in volumes section:
 ::: code-group
 
 ```yaml [docker-compose.yaml  ~vscode-icons:file-type-dockertest~]
+
 ...
-  app:
+app:
     image: xfox111/sstatic:latest
     volumes:
-      - appsettings.json:/app/appsettings.Production.json:ro
-      # OR
-      - config.ini:/app/config.ini:ro
+        - appsettings.json:/app/appsettings.Production.json:ro
+        # OR
+        - config.ini:/app/config.ini:ro
 ...
 ```
 
 :::
 
+<!-- prettier-ignore -->
 > [!NOTE]
 > It is not recommended to bind configuration file to `/app/appsettings.json`, as it can override default settings.
 
 ## Configuration load order
 
-Since sstatic's backend is using ASP.NET it can be configured using multiple configuration sources which take priority in following order:
+Since sstatic's backend is using ASP.NET it can be configured using multiple configuration sources which take priority
+in following order:
 
 **Host configuration**
 
@@ -54,20 +58,25 @@ Since sstatic's backend is using ASP.NET it can be configured using multiple con
 1. Command-line arguments
 1. `config.ini` file
 
-Host configuration refers to configuration of basic web application configuration options (like listening port, current environment, etc.)
+Host configuration refers to configuration of basic web application configuration options (like listening port, current
+environment, etc.)
 
+<!-- prettier-ignore -->
 > [!NOTE]
-> Refer to [Set Web Host configuration values](https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host?view=aspnetcore-10.0#set-web-host-configuration-values) for a full list of available options.
+> Refer to [Set Web Host configuration values](https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host?view=aspnetcore-10.0#set-web-host-configuration-values)
+> for a full list of available options.
 
 ## Configuration keys and values
 
 Configuration keys:
 
 - Are case-insensitive. For example, `ConnectionString` and `connectionstring` are treated as equivalent keys.
-- If a key and value is set by more than one configuration provider, the value from the last provider added is used. For more information, see [Configuration load order](#configuration-load-order).
+- If a key and value is set by more than one configuration provider, the value from the last provider added is used. For
+  more information, see [Configuration load order](#configuration-load-order).
 - Hierarchical keys
     - Within the Configuration API, a colon separator (`:`) works on all platforms.
-    - In environment variables, a colon separator doesn't work on all platforms. A double underscore (`__`) is supported by all platforms and is automatically converted into a colon (`:`) when the configuration is read by the app.
+    - In environment variables, a colon separator doesn't work on all platforms. A double underscore (`__`) is supported
+      by all platforms and is automatically converted into a colon (`:`) when the configuration is read by the app.
 - Arrays can be bound by using indices as keys (e.g. `App__AllowedProxies__0`, `App__AllowedProxies__0`, etc.)
 
 Here's an example of how configuration can be set. All examples are equivalent.
@@ -88,7 +97,8 @@ Here's an example of how configuration can be set. All examples are equivalent.
 
 :::
 
-For more information, please refer to [Configuration in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0).
+For more information, please refer to
+[Configuration in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0).
 
 ## Available options
 

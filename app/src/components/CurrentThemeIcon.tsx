@@ -1,15 +1,21 @@
-import { bundleIcon, Color20Filled, Color20Regular, WeatherMoon20Filled, WeatherMoon20Regular, WeatherSunny20Filled, WeatherSunny20Regular, type FluentIcon } from "@fluentui/react-icons";
+import {
+	bundleIcon,
+	Color20Filled,
+	Color20Regular,
+	WeatherMoon20Filled,
+	WeatherMoon20Regular,
+	WeatherSunny20Filled,
+	WeatherSunny20Regular,
+	type FluentIcon
+} from "@fluentui/react-icons";
 import useTheme from "../hooks/useTheme";
 
-const CurrentThemeIcon: FluentIcon = props =>
-{
+const CurrentThemeIcon: FluentIcon = (props) => {
 	const { options } = useTheme();
 
-	if (options.name === "light")
-		return <LightThemeIcon {...props} />;
+	if (options.name === "light") return <LightThemeIcon {...props} />;
 
-	if (options.name === "dark")
-		return <DarkThemeIcon {...props} />;
+	if (options.name === "dark") return <DarkThemeIcon {...props} />;
 
 	return <SystemThemeIcon {...props} />;
 };

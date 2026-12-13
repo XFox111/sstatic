@@ -2,8 +2,7 @@ import { Body1, makeStyles, tokens } from "@fluentui/react-components";
 import { Document24Regular, DocumentFolder24Regular, Folder24Filled } from "@fluentui/react-icons";
 import type { DirectoryChild } from "../../api";
 
-export default function FileDragPreview({ files }: { files: DirectoryChild[] | null; }): React.ReactElement
-{
+export default function FileDragPreview({ files }: { files: DirectoryChild[] | null }): React.ReactElement {
 	const cls = useStyles();
 
 	if ((files?.length ?? 0) > 1)
@@ -18,18 +17,14 @@ export default function FileDragPreview({ files }: { files: DirectoryChild[] | n
 
 	return (
 		<div id="file-drag-preview" className={cls.dragPreview}>
-			{file?.type === "directory"
-				? <Folder24Filled className={cls.folderIcon} />
-				: <Document24Regular />
-			}
+			{file?.type === "directory" ? <Folder24Filled className={cls.folderIcon} /> : <Document24Regular />}
 			<Body1>{file?.name}</Body1>
 		</div>
 	);
 }
 
 const useStyles = makeStyles({
-	dragPreview:
-	{
+	dragPreview: {
 		backgroundColor: tokens.colorNeutralBackgroundInverted,
 		color: tokens.colorNeutralForegroundInverted,
 		borderRadius: tokens.borderRadius2XLarge,
@@ -43,8 +38,7 @@ const useStyles = makeStyles({
 		left: 0,
 		pointerEvents: "none"
 	},
-	folderIcon:
-	{
+	folderIcon: {
 		color: tokens.colorPaletteMarigoldForeground1
 	}
 });

@@ -1,7 +1,5 @@
-export default function preventPageUnload(): PreventPageUnloadHandler
-{
-	const onBeforeUnloadHandler = (event: BeforeUnloadEvent): void =>
-	{
+export default function preventPageUnload(): PreventPageUnloadHandler {
+	const onBeforeUnloadHandler = (event: BeforeUnloadEvent): void => {
 		event.preventDefault();
 		event.returnValue = true;
 	};
@@ -13,7 +11,6 @@ export default function preventPageUnload(): PreventPageUnloadHandler
 	};
 }
 
-export type PreventPageUnloadHandler =
-	{
-		release(): void;
-	};
+export type PreventPageUnloadHandler = {
+	release(): void;
+};
