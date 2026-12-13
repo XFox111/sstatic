@@ -41,11 +41,7 @@
 	},
 	"customizations": {
 		"vscode": {
-			"extensions": [
-				"ms-dotnettools.csdevkit",
-				"esbenp.prettier-vscode",
-				"dbaeumer.vscode-eslint"
-			]
+			"extensions": ["ms-dotnettools.csdevkit", "esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
 		}
 	}
 

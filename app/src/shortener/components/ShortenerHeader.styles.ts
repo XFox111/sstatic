@@ -1,34 +1,28 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_ShortenerHeader = makeStyles({
-	header:
-	{
+	header: {
 		display: "flex",
 		gap: tokens.spacingHorizontalM,
 		flexWrap: "wrap-reverse"
 	},
-	filters:
-	{
+	filters: {
 		display: "flex",
 		gap: tokens.spacingHorizontalMNudge,
 		flexWrap: "wrap"
 	},
-	filterGroup:
-	{
+	filterGroup: {
 		display: "flex",
 		flexGrow: 1,
 		gap: tokens.spacingHorizontalMNudge
 	},
-	filterField:
-	{
+	filterField: {
 		flexGrow: 1
 	},
-	stateFilter:
-	{
+	stateFilter: {
 		minWidth: "160px"
 	},
-	actions:
-	{
+	actions: {
 		display: "flex",
 		flexGrow: 1,
 		justifyContent: "flex-end",

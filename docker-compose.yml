@@ -1,9 +1,9 @@
 services:
-  app:
-    image: xfox111/sstatic:latest
-    build:
-      context: .
-    volumes:
-      - ./config.ini:/app/config.ini:ro
-    ports:
-      - 8080:8080/tcp
+    app:
+        image: xfox111/sstatic:latest
+        build:
+            context: .
+        volumes:
+            - ./config.ini:/app/config.ini:ro
+        ports:
+            - 8080:8080/tcp

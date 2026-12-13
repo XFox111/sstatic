@@ -11,8 +11,7 @@ import useFiles from "./hooks/useFiles";
 import FileDndProvider from "./providers/FileDndProvider";
 import FilesProvider from "./providers/FilesProvider";
 
-function FilesView(): React.ReactElement
-{
+function FilesView(): React.ReactElement {
 	const { isLoading, error, rootFolder } = useFiles();
 	const { selectedItems, setSelectedItems } = useCurrentFolder();
 
@@ -20,35 +19,34 @@ function FilesView(): React.ReactElement
 
 	const cls = useStyles_FilesView();
 
-	function onDragStart(item: DirectoryChild): DirectoryChild[]
-	{
-		if (selectedItems.some(i => i.path === item.path))
-			return selectedItems;
+	function onDragStart(item: DirectoryChild): DirectoryChild[] {
+		if (selectedItems.some((i) => i.path === item.path)) return selectedItems;
 
 		setSelectedItems([item]);
 		return [item];
-	};
+	}
 
-	useEffect(() =>
-	{
+	useEffect(() => {
 		document.title = "Static files - sstatic";
 	}, []);
 
 	return (
 		<FileDndProvider onDragStart={onDragStart}>
 			<div className={cls.root}>
-				{error &&
+				{error && (
 					<MessageBar intent="error" className={cls.errorBar}>
 						<MessageBarBody>{error}</MessageBarBody>
 					</MessageBar>
-				}
+				)}
 
 				<div className={cls.columnWrap}>
-					{!isLoading && rootFolder.children!.filter(i => i.type === "directory").length > 0 && !hideTree &&
-						<aside className={cls.sidebar}>
-							<FolderTree />
-						</aside>
-					}
+					{!isLoading &&
+						rootFolder.children!.filter((i) => i.type === "directory").length > 0 &&
+						!hideTree && (
+							<aside className={cls.sidebar}>
+								<FolderTree />
+							</aside>
+						)}
 					<FolderView showTreeDrawer={hideTree} />
 				</div>
 			</div>
@@ -57,8 +55,7 @@ function FilesView(): React.ReactElement
 	);
 }
 
-export default function FilesViewWrapper(): React.ReactElement
-{
+export default function FilesViewWrapper(): React.ReactElement {
 	return (
 		<FilesProvider>
 			<FilesView />

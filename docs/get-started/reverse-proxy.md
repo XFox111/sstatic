@@ -5,7 +5,9 @@ sstatic is designed to work well with reverse proxies like Nginx, Caddy, etc.
 
 ## Configure trusted proxies
 
-sstatic uses forwarded headers to determine the original client IP and protocol. Add the CIDR range of the proxy that connects directly to sstatic to `App:AllowedProxies`. Use the narrowest range that covers your proxy; do not trust networks that include untrusted clients.
+sstatic uses forwarded headers to determine the original client IP and protocol. Add the CIDR range of the proxy that
+connects directly to sstatic to `App:AllowedProxies`. Use the narrowest range that covers your proxy; do not trust
+networks that include untrusted clients.
 
 By default, sstatic accepts headers from any source.
 
@@ -22,10 +24,7 @@ By default, sstatic accepts headers from any source.
 ```jsonc [appsettings.json]
 {
 	"App": {
-		"AllowedProxies": [
-			"10.0.0.0/8",
-			"172.16.0.0/12"
-		]
+		"AllowedProxies": ["10.0.0.0/8", "172.16.0.0/12"]
 		// ...
 	}
 	// ...
@@ -124,8 +123,8 @@ server {
 
 ## Adjusting request size limits
 
-Most reverse proxies have small default limit for request sizes. If you plan to upload large files,
-you need to adjust these limits in your reverse proxy configuration.
+Most reverse proxies have small default limit for request sizes. If you plan to upload large files, you need to adjust
+these limits in your reverse proxy configuration.
 
 ::: code-group
 
@@ -135,9 +134,11 @@ client_max_body_size 105m;
 
 :::
 
+<!-- prettier-ignore -->
 > [!NOTE]
 > It is recommended to set `App:Files:MaxFileUploadSize` option in sstatic configuration as well
 > for additional client and server-side validation.
 
+<!-- prettier-ignore -->
 > [!NOTE]
 > Ideally, set your proxy request size limit slightly higher than `App:Files:MaxFileUploadSize` (around `100 KiB`)

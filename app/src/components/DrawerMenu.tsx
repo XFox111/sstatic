@@ -1,4 +1,14 @@
-import { Button, DrawerBody, DrawerFooter, DrawerHeader, DrawerHeaderTitle, makeStyles, OverlayDrawer, tokens, type ButtonProps } from "@fluentui/react-components";
+import {
+	Button,
+	DrawerBody,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerHeaderTitle,
+	makeStyles,
+	OverlayDrawer,
+	tokens,
+	type ButtonProps
+} from "@fluentui/react-components";
 import { Dismiss20Regular, Navigation20Regular } from "@fluentui/react-icons";
 import { useState } from "react";
 import useRuntimeInfo from "../hooks/useRuntimeInfo";
@@ -6,8 +16,7 @@ import ApiDocsButton from "./ApiDocsButton";
 import NavigationMenu from "./NavigationMenu";
 import UserCard from "./UserCard";
 
-export default function DrawerMenu(props: ButtonProps): React.ReactElement
-{
+export default function DrawerMenu(props: ButtonProps): React.ReactElement {
 	const { enableOpenApi } = useRuntimeInfo();
 	const [open, setOpen] = useState<boolean>(false);
 	const cls = useStyles();
@@ -16,14 +25,17 @@ export default function DrawerMenu(props: ButtonProps): React.ReactElement
 		<>
 			<Button
 				aria-label="open menu"
-				icon={<Navigation20Regular />} appearance="subtle"
+				icon={<Navigation20Regular />}
+				appearance="subtle"
 				{...props}
-				onClick={() => setOpen(true)} />
+				onClick={() => setOpen(true)}
+			/>
 
 			<OverlayDrawer
 				className={cls.drawer}
 				backdrop={{ className: cls.backdrop }}
-				open={open} onOpenChange={() => setOpen(false)}
+				open={open}
+				onOpenChange={() => setOpen(false)}
 			>
 				<DrawerHeader>
 					<DrawerHeaderTitle
@@ -52,24 +64,20 @@ export default function DrawerMenu(props: ButtonProps): React.ReactElement
 }
 
 const useStyles = makeStyles({
-	drawer:
-	{
+	drawer: {
 		width: "240px",
 		"app-region": "none"
 	},
-	backdrop:
-	{
+	backdrop: {
 		"app-region": "none"
 	},
-	drawerFooter:
-	{
+	drawerFooter: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "stretch",
 		gap: tokens.spacingVerticalM
 	},
-	drawerButton:
-	{
+	drawerButton: {
 		justifyContent: "stretch"
 	}
 });

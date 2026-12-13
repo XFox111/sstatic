@@ -1,5 +1,17 @@
 import { defaultKeymap } from "@codemirror/commands";
-import { Button, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, makeStyles, MessageBar, MessageBarBody, Spinner, tokens } from "@fluentui/react-components";
+import {
+	Button,
+	DialogActions,
+	DialogBody,
+	DialogContent,
+	DialogSurface,
+	DialogTitle,
+	makeStyles,
+	MessageBar,
+	MessageBarBody,
+	Spinner,
+	tokens
+} from "@fluentui/react-components";
 import createTheme, { type CreateThemeOptions } from "@uiw/codemirror-themes";
 import ReactCodeMirror, { keymap } from "@uiw/react-codemirror";
 import { useEffect, useState } from "react";
@@ -8,10 +20,10 @@ import type { DialogProps } from "../../contexts/DialogContext";
 import useTheme from "../../hooks/useTheme";
 import useFiles from "../hooks/useFiles";
 
-export default function TextEditorDialog(
-	{ file, close }: DialogProps<TextEditorDialogProps, FileDetails | null>
-): React.ReactElement
-{
+export default function TextEditorDialog({
+	file,
+	close
+}: DialogProps<TextEditorDialogProps, FileDetails | null>): React.ReactElement {
 	const files = useFiles();
 	const { isDark } = useTheme();
 	const [busy, setBusy] = useState<boolean>(true);
@@ -19,16 +31,12 @@ export default function TextEditorDialog(
 	const [content, setContent] = useState<string | null>(null);
 	const cls = useStyles();
 
-	useEffect(() =>
-	{
-		async function fetchContent(): Promise<void>
-		{
+	useEffect(() => {
+		async function fetchContent(): Promise<void> {
 			const response = await fetch(files.getUrl(file), { cache: "no-store" });
 
-			if (response.ok)
-				setContent(await response.text());
-			else
-				setError("Something went wrong.");
+			if (response.ok) setContent(await response.text());
+			else setError("Something went wrong.");
 
 			setBusy(false);
 		}
@@ -37,20 +45,16 @@ export default function TextEditorDialog(
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [file]);
 
-	async function save(): Promise<void>
-	{
-		if (content === null)
-			return;
+	async function save(): Promise<void> {
+		if (content === null) return;
 
 		setError(null);
 		setBusy(true);
 
 		const [success, result] = await filesApi.writeContent(file.path, content);
 
-		if (success)
-			close(result);
-		else
-		{
+		if (success) close(result);
+		else {
 			setError(result.detail || result.title);
 			setBusy(false);
 		}
@@ -60,13 +64,12 @@ export default function TextEditorDialog(
 		{
 			key: "Ctrl-Enter",
 			preventDefault: true,
-			run: (): boolean =>
-			{
+			run: (): boolean => {
 				save();
 				return true;
 			}
 		},
-		...defaultKeymap,
+		...defaultKeymap
 	]);
 
 	return (
@@ -74,15 +77,16 @@ export default function TextEditorDialog(
 			<DialogBody>
 				<DialogTitle>Edit "{file.name}"</DialogTitle>
 				<DialogContent className={cls.content}>
-					{content === null ?
+					{content === null ? (
 						<>Loading...</>
-						:
+					) : (
 						<ReactCodeMirror
 							readOnly={busy}
 							autoFocus
 							className={cls.editor}
 							maxHeight="60vh"
-							value={content} onChange={setContent}
+							value={content}
+							onChange={setContent}
 							theme={isDark ? editorDarkTheme : editorLightTheme}
 							basicSetup={{
 								foldGutter: false,
@@ -91,18 +95,16 @@ export default function TextEditorDialog(
 							}}
 							extensions={[editorKeymaps]}
 						/>
-					}
+					)}
 
-					{error &&
+					{error && (
 						<MessageBar intent="error">
 							<MessageBarBody>{error}</MessageBarBody>
 						</MessageBar>
-					}
+					)}
 				</DialogContent>
 				<DialogActions>
-					{busy &&
-						<Spinner size="tiny" />
-					}
+					{busy && <Spinner size="tiny" />}
 					<Button appearance="primary" type="submit" disabled={busy} onClick={save}>
 						Save
 					</Button>
@@ -116,28 +118,23 @@ export default function TextEditorDialog(
 }
 
 const useStyles = makeStyles({
-	surface:
-	{
+	surface: {
 		maxWidth: "800px"
 	},
-	content:
-	{
+	content: {
 		display: "flex",
 		flexFlow: "column",
 		gap: tokens.spacingVerticalS
 	},
-	editor:
-	{
+	editor: {
 		border: `1px solid ${tokens.colorNeutralStroke1Hover}`,
 		borderRadius: tokens.borderRadiusMedium,
 		overflow: "clip"
 	}
 });
 
-const editorTheme: Omit<CreateThemeOptions, "theme"> =
-{
-	settings:
-	{
+const editorTheme: Omit<CreateThemeOptions, "theme"> = {
+	settings: {
 		fontFamily: tokens.fontFamilyMonospace,
 		fontSize: tokens.fontSizeBase300,
 
@@ -159,7 +156,6 @@ const editorTheme: Omit<CreateThemeOptions, "theme"> =
 const editorLightTheme = createTheme({ theme: "light", ...editorTheme });
 const editorDarkTheme = createTheme({ theme: "dark", ...editorTheme });
 
-export type TextEditorDialogProps =
-	{
-		file: FileDetails;
-	};
+export type TextEditorDialogProps = {
+	file: FileDetails;
+};

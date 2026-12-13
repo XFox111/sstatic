@@ -12,17 +12,17 @@ import { useStyles_LoginPage } from "./LoginPage.styles";
 import DialogRenderer from "../components/DialogRenderer";
 import useTheme from "../hooks/useTheme";
 
-export default function LoginPage(): React.ReactElement
-{
+export default function LoginPage(): React.ReactElement {
 	const { isDark } = useTheme();
 	const { enableOpenApi, usePasswordAuth } = useRuntimeInfo();
 	const dialog = useDialog();
 	const cls = useStyles_LoginPage();
 
 	const loginButtonProps: ButtonProps = useMemo(
-		() => usePasswordAuth
-			? { as: "button", onClick: () => dialog.pushCustom(LoginDialog, {}) }
-			: { as: "a", href: auth.getLoginLink() },
+		() =>
+			usePasswordAuth
+				? { as: "button", onClick: () => dialog.pushCustom(LoginDialog, {}) }
+				: { as: "a", href: auth.getLoginLink() },
 		[dialog, usePasswordAuth]
 	);
 
@@ -30,9 +30,7 @@ export default function LoginPage(): React.ReactElement
 		<main className={cls.main}>
 			<header className={cls.header}>
 				<div className={cls.headerContent}>
-					{enableOpenApi &&
-						<ApiDocsButton />
-					}
+					{enableOpenApi && <ApiDocsButton />}
 					<ThemeMenu>
 						<Tooltip relationship="label" content="Switch theme">
 							<Button appearance="subtle" icon={<CurrentThemeIcon />} />
@@ -61,7 +59,8 @@ export default function LoginPage(): React.ReactElement
 			<footer className={cls.footer}>
 				<div className={cls.footerContent}>
 					<Body1 className={cls.footerText}>
-						Developed by {link("Eugene Fox", "https://xfox111.net")}<br />
+						Developed by {link("Eugene Fox", "https://xfox111.net")}
+						<br />
 						Licensed under {link("MIT", "https://github.com/XFox111/sstatic/blob/main/LICENSE")}
 					</Body1>
 					<img src="footer.svg" />
@@ -73,5 +72,8 @@ export default function LoginPage(): React.ReactElement
 	);
 }
 
-const link = (text: string, url: string): React.ReactElement =>
-	<Link href={url} target="_blank">{text}</Link>;
+const link = (text: string, url: string): React.ReactElement => (
+	<Link href={url} target="_blank">
+		{text}
+	</Link>
+);

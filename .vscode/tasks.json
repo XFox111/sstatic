@@ -34,7 +34,7 @@
 			"type": "npm",
 			"script": "build",
 			"path": "app",
-			"problemMatcher": [],
+			"problemMatcher": []
 		},
 		{
 			"label": "build: docs",
@@ -42,7 +42,7 @@
 			"type": "npm",
 			"script": "build",
 			"path": "docs",
-			"problemMatcher": [],
+			"problemMatcher": []
 		},
 		{
 			"label": "watch: docs",
@@ -50,7 +50,7 @@
 			"script": "dev",
 			"path": "docs",
 			"isBackground": true,
-			"problemMatcher": [],
+			"problemMatcher": []
 		},
 		{
 			"label": "format: api",

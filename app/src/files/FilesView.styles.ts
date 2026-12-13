@@ -1,9 +1,7 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
-
 export const useStyles_FilesView = makeStyles({
-	statusWrap:
-	{
+	statusWrap: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "center",
@@ -12,8 +10,7 @@ export const useStyles_FilesView = makeStyles({
 		padding: `${tokens.spacingVerticalXXXL} ${tokens.spacingHorizontalL}`,
 		color: tokens.colorNeutralForeground3
 	},
-	root:
-	{
+	root: {
 		display: "flex",
 		flexFlow: "column",
 		padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalS}`,
@@ -22,19 +19,16 @@ export const useStyles_FilesView = makeStyles({
 		overflow: "auto",
 		boxSizing: "border-box"
 	},
-	columnWrap:
-	{
+	columnWrap: {
 		display: "flex",
 		gap: tokens.spacingHorizontalMNudge,
 		overflow: "auto",
 		height: "100%"
 	},
-	errorBar:
-	{
-		margin: `${tokens.spacingVerticalSNudge} ${tokens.spacingHorizontalS}`,
+	errorBar: {
+		margin: `${tokens.spacingVerticalSNudge} ${tokens.spacingHorizontalS}`
 	},
-	sidebar:
-	{
+	sidebar: {
 		display: "grid",
 		clipPath: "content-box",
 		borderRadius: tokens.borderRadius2XLarge,

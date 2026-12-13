@@ -9,5 +9,6 @@
 	"endOfLine": "lf",
 	"jsxSingleQuote": false,
 	"bracketSameLine": false,
-	"bracketSpacing": true
+	"bracketSpacing": true,
+	"proseWrap": "always"
 }

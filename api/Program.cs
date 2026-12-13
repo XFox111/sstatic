@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
-using IPNetwork = System.Net.IPNetwork;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using SStatic;
@@ -12,11 +11,12 @@ using SStatic.Auth;
 using SStatic.Endpoints;
 using SStatic.Middleware;
 using SStatic.OpenApi;
+using SStatic.Services;
 using SStatic.Shortener;
 using SStatic.Shortener.Middleware;
 using SStatic.StaticFiles;
 using SStatic.StaticFiles.Middleware;
-using SStatic.Services;
+using IPNetwork = System.Net.IPNetwork;
 
 if (args.FirstOrDefault()?.Equals("hash-password") ?? false)
 {

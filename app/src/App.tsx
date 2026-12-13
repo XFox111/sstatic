@@ -16,14 +16,12 @@ const App: React.FC = (): React.ReactElement => (
 			<RuntimeInfoProvider>
 				{({ isAuthenticated }) => (
 					<DialogProvider>
-						{!isAuthenticated ?
+						{!isAuthenticated ? (
 							<LoginPage />
-							:
+						) : (
 							<MainPage>
 								<Suspense
-									fallback={
-										<Spinner size="large" style={{ padding: tokens.spacingVerticalXXL }} />
-									}
+									fallback={<Spinner size="large" style={{ padding: tokens.spacingVerticalXXL }} />}
 								>
 									<Routes>
 										<Route index element={<Navigate to="/shortener" />} />
@@ -33,7 +31,7 @@ const App: React.FC = (): React.ReactElement => (
 									</Routes>
 								</Suspense>
 							</MainPage>
-						}
+						)}
 					</DialogProvider>
 				)}
 			</RuntimeInfoProvider>

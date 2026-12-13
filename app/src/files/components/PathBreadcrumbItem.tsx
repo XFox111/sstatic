@@ -4,8 +4,7 @@ import type { DirectoryDetails } from "../../api";
 import useFileDropzone from "../hooks/useFileDropzone";
 import useFiles from "../hooks/useFiles";
 
-export default function PathBreadcrumbItem({ folder: directory }: PathBreadcrumbItemProps): React.ReactElement
-{
+export default function PathBreadcrumbItem({ folder: directory }: PathBreadcrumbItemProps): React.ReactElement {
 	const { rootFolder, currentFolder, setCurrentFolder } = useFiles();
 	const { ref, className: dropzoneClassName } = useFileDropzone<HTMLButtonElement>(directory);
 	const current = currentFolder.path === directory.path;
@@ -19,11 +18,7 @@ export default function PathBreadcrumbItem({ folder: directory }: PathBreadcrumb
 				className={mergeClasses(cls.button, dropzoneClassName)}
 				onClick={() => setCurrentFolder(directory)}
 				current={current}
-				icon={
-					isRoot
-						? current ? <FolderOpen20Filled /> : <Folder20Regular />
-						: undefined
-				}
+				icon={isRoot ? current ? <FolderOpen20Filled /> : <Folder20Regular /> : undefined}
 			>
 				{isRoot ? "Files" : directory.name}
 			</BreadcrumbButton>
@@ -32,18 +27,15 @@ export default function PathBreadcrumbItem({ folder: directory }: PathBreadcrumb
 }
 
 const useStyles = makeStyles({
-	button:
-	{
+	button: {
 		borderRadius: tokens.borderRadius2XLarge,
 
-		"& svg":
-		{
+		"& svg": {
 			color: tokens.colorPaletteMarigoldForeground1
 		}
 	}
 });
 
-export type PathBreadcrumbItemProps =
-	{
-		folder: DirectoryDetails;
-	};
+export type PathBreadcrumbItemProps = {
+	folder: DirectoryDetails;
+};

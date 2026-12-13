@@ -1,21 +1,24 @@
 # Using the REST API
 
-The sstatic provides a complete set of REST API endpoints for managing your sstatic instance, as well as
-interactive documentation to learn it.
+The sstatic provides a complete set of REST API endpoints for managing your sstatic instance, as well as interactive
+documentation to learn it.
 
 This document will explain how you can use it.
 
-
 ## Learn URL of your instance
 
-Throughout this guide we use `<base>` template that you will need to replace with absolute URL to your sstatic instance admin app (including its path).
+Throughout this guide we use `<base>` template that you will need to replace with absolute URL to your sstatic instance
+admin app (including its path).
 
-For example, if you have set `App:Host` to `example.com` and `App:Prefix` to `/_`, you will need to replace `<base>` with `https://example.com/_`. And, for example, the result URL for `<base>/auth/login` should be `https://example.com/_/auth/login`.
+For example, if you have set `App:Host` to `example.com` and `App:Prefix` to `/_`, you will need to replace `<base>`
+with `https://example.com/_`. And, for example, the result URL for `<base>/auth/login` should be
+`https://example.com/_/auth/login`.
 
 ## Enabling interactive documentation
 
 This website provides a complete up-to-date <a href="/scalar.html" target="_blank">API reference documentation</a>.
-However, if you want to call your actual API in an interactive playground, you can enable documentation endpoints on your instance:
+However, if you want to call your actual API in an interactive playground, you can enable documentation endpoints on
+your instance:
 
 ::: code-group
 
@@ -49,8 +52,8 @@ This will expose following endpoints:
 
 ## Authenticating with your sstatic instance
 
-Depending on whether you have setup OIDC integration or not, you will need to use different methods to authenticate
-with your sstatic instance before you can send any API requests.
+Depending on whether you have setup OIDC integration or not, you will need to use different methods to authenticate with
+your sstatic instance before you can send any API requests.
 
 ### Password authentication
 

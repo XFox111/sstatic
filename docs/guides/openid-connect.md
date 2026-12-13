@@ -4,37 +4,42 @@ outline: deep
 
 # Setting up OpenID authentication
 
-This guide will walk you through the steps to set up OpenID authentication for your application. OpenID Connect is an identity layer on top of the OAuth 2.0 protocol, allowing clients to verify the identity of end-users based on the authentication performed by an authorization server.
+This guide will walk you through the steps to set up OpenID authentication for your application. OpenID Connect is an
+identity layer on top of the OAuth 2.0 protocol, allowing clients to verify the identity of end-users based on the
+authentication performed by an authorization server.
 
 ## Learn URL of your instance
 
-Throughout this guide we use `<host>` template that you will need to replace with absolute URL to your sstatic instance admin app (including its path).
+Throughout this guide we use `<host>` template that you will need to replace with absolute URL to your sstatic instance
+admin app (including its path).
 
-For example, if you have set `App:Host` to `example.com` and `App:Prefix` to `/_`, you will need to replace `<host>` with `https://example.com/_`. And, for example, the result callback URL should be `https://example.com/_/auth/oidc_signin`.
+For example, if you have set `App:Host` to `example.com` and `App:Prefix` to `/_`, you will need to replace `<host>`
+with `https://example.com/_`. And, for example, the result callback URL should be
+`https://example.com/_/auth/oidc_signin`.
 
 ## Create an OIDC Client
 
 First, create an OIDC client for your sstatic instance. Here are guides for some popular identity providers:
 
+<!-- prettier-ignore -->
 > [!IMPORTANT]
 > Your sstatic instance must be able to reach your identity provider in order to fetch configuration.
 
 ### Pocket ID
 
 1. Go to `Administration > OIDC Clients > Add OIDC Client`:
-	- Name: `sstatic`
-	- Client Launch URL: `<host>/`
-	- Callback URLs: `<host>/auth/oidc_signin`
-	- Logout Callback URLs: `<host>/auth/oidc_logout`
-	- Public Client: `no`
-	- PKCE: `yes`
-	- (optional) Upload Logo: `<host>/logo.svg`
-	- (recommended) Advanced > Requires Pushed Authorization Requests: `yes`
+    - Name: `sstatic`
+    - Client Launch URL: `<host>/`
+    - Callback URLs: `<host>/auth/oidc_signin`
+    - Logout Callback URLs: `<host>/auth/oidc_logout`
+    - Public Client: `no`
+    - PKCE: `yes`
+    - (optional) Upload Logo: `<host>/logo.svg`
+    - (recommended) Advanced > Requires Pushed Authorization Requests: `yes`
 1. Adjust other settings as needed and click `Save`
 1. Copy `Client ID`
 1. Copy `OIDC Discovery URL` (click `Show more details`)
 1. Copy `Client secret` (go to `Credentials > Add client secret`)
-
 
 ### Generic IdP
 
@@ -57,8 +62,8 @@ Once you've created your OIDC client, you will need to copy following values:
 
 ## Configure sstatic
 
-Now, you need to replace password authentication with OIDC OAuth.
-Go to your `.env`, `appsettings.json`, or `config.ini` file and update following lines:
+Now, you need to replace password authentication with OIDC OAuth. Go to your `.env`, `appsettings.json`, or `config.ini`
+file and update following lines:
 
 ::: code-group
 
@@ -114,9 +119,11 @@ Verify that you are now able to log in using your OIDC provider.
 
 ## Configuring access control
 
-sstatic does not have any built-in access control features. By default, any user that can authorize with your OIDC client will be able to log in to your sstatic instance.
+sstatic does not have any built-in access control features. By default, any user that can authorize with your OIDC
+client will be able to log in to your sstatic instance.
 
-If you want to restrict access to specific users, you can use your identity provider's features to limit access to your OIDC client.
+If you want to restrict access to specific users, you can use your identity provider's features to limit access to your
+OIDC client.
 
 Here are some examples:
 
@@ -132,19 +139,23 @@ Now only users that are members of `sstatic` group will be able to log in to you
 
 ## Claim mapping
 
-Some identity providers may use different claim names for user information. Here's the list of claims that sstatic expects:
+Some identity providers may use different claim names for user information. Here's the list of claims that sstatic
+expects:
 
-| Claim | Description |
-|-------|-------------|
-| `iss` | Issuer identifier for the OIDC provider |
-| `aud` | Audience identifier for the OIDC client |
-| `sub` | Unique identifier for the user |
-| `name` | Display name of the user (usually the user's full name) |
-| `email` | Email address of the user |
-| `picture` | URL of the user's profile picture |
+| Claim     | Description                                             |
+| --------- | ------------------------------------------------------- |
+| `iss`     | Issuer identifier for the OIDC provider                 |
+| `aud`     | Audience identifier for the OIDC client                 |
+| `sub`     | Unique identifier for the user                          |
+| `name`    | Display name of the user (usually the user's full name) |
+| `email`   | Email address of the user                               |
+| `picture` | URL of the user's profile picture                       |
 
-Most of the IdPs use standard `iss`, `aud`, and `sub` claim names, so you should not expect any issues with authentication.
+Most of the IdPs use standard `iss`, `aud`, and `sub` claim names, so you should not expect any issues with
+authentication.
 
-But if your IdP uses different claim names for `name`, `email`, or `picture`, you may see this information missing in your sstatic admin app.
+But if your IdP uses different claim names for `name`, `email`, or `picture`, you may see this information missing in
+your sstatic admin app.
 
-This does not impact performance or security in any way, but if you wish to display this information in your sstatic admin app, you can use your IdP's claim mapping features to map these claims to the expected names.
+This does not impact performance or security in any way, but if you wish to display this information in your sstatic
+admin app, you can use your IdP's claim mapping features to map these claims to the expected names.

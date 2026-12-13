@@ -5,8 +5,7 @@ import type { SourceItem } from "../contexts/FilesContext";
 import useFiles from "../hooks/useFiles";
 import { sortFiles, type OrderKey, type SortByKey } from "../utils";
 
-export default function CurrentFolderProvider({ children }: React.PropsWithChildren): React.ReactElement
-{
+export default function CurrentFolderProvider({ children }: React.PropsWithChildren): React.ReactElement {
 	const { currentFolder, setCurrentFolder, moveItems } = useFiles();
 	const isLoading = useMemo(() => !currentFolder?.children, [currentFolder]);
 	const [cutItems, setCutItems] = useState<SourceItem | null>(null);
@@ -18,45 +17,47 @@ export default function CurrentFolderProvider({ children }: React.PropsWithChild
 		[currentFolder?.children, sortBy, order]
 	);
 
-	function cut(...items: DirectoryChild[]): void
-	{
+	function cut(...items: DirectoryChild[]): void {
 		setCutItems({ items, parent: currentFolder });
 	}
 
-	function paste(): void
-	{
-		if (!cutItems)
-			return;
+	function paste(): void {
+		if (!cutItems) return;
 
 		moveItems(cutItems, currentFolder);
 		setCutItems(null);
 	}
 
-	useEffect(() =>
-	{
+	useEffect(() => {
 		setSelectedItems([]);
 	}, [currentFolder]);
 
-	useEffect(() =>
-	{
+	useEffect(() => {
 		localStorage.setItem("files.sortBy", sortBy);
 	}, [sortBy]);
 
-	useEffect(() =>
-	{
+	useEffect(() => {
 		localStorage.setItem("files.order", order);
 	}, [order]);
 
 	return (
-		<CurrentFolderContext.Provider value={{
-			isLoading,
-			folder: currentFolder, setFolder: setCurrentFolder,
-			items,
-			selectedItems, setSelectedItems,
-			sortBy, setSortBy,
-			order, setOrder,
-			cutItems, cut, paste
-		}}>
+		<CurrentFolderContext.Provider
+			value={{
+				isLoading,
+				folder: currentFolder,
+				setFolder: setCurrentFolder,
+				items,
+				selectedItems,
+				setSelectedItems,
+				sortBy,
+				setSortBy,
+				order,
+				setOrder,
+				cutItems,
+				cut,
+				paste
+			}}
+		>
 			{children}
 		</CurrentFolderContext.Provider>
 	);

@@ -1,12 +1,10 @@
 import { makeStyles, tokens } from "@fluentui/react-components";
 
 export const useStyles_LinksTable = makeStyles({
-	spinner:
-	{
+	spinner: {
 		height: "140px"
 	},
-	empty:
-	{
+	empty: {
 		display: "flex",
 		flexFlow: "column",
 		alignItems: "center",
@@ -17,15 +15,13 @@ export const useStyles_LinksTable = makeStyles({
 		padding: `${tokens.spacingVerticalXL} ${tokens.spacingHorizontalXXL}`,
 		color: tokens.colorNeutralForeground3
 	},
-	tableHeader:
-	{
+	tableHeader: {
 		position: "sticky",
 		top: 0,
 		backgroundColor: tokens.colorNeutralBackground1,
 		zIndex: 1,
 
-		"& th::after":
-		{
+		"& th::after": {
 			content: "''",
 			position: "absolute",
 			bottom: "-1px",
@@ -42,8 +38,7 @@ export const useStyles_LinksTable = makeStyles({
 	visitsHeader: { width: "96px" },
 	actionsHeader: { width: "64px" },
 	actionsHeaderExpanded: { width: "96px" },
-	tagsCell:
-	{
+	tagsCell: {
 		display: "flex",
 		alignItems: "center",
 		flexWrap: "wrap",
@@ -53,55 +48,46 @@ export const useStyles_LinksTable = makeStyles({
 		padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`,
 		gap: tokens.spacingHorizontalXS
 	},
-	urlCell:
-	{
-		"& .fui-TableCellLayout__content":
-		{
+	urlCell: {
+		"& .fui-TableCellLayout__content": {
 			overflow: "hidden"
 		},
 
-		"& .fui-TableCellLayout__main":
-		{
+		"& .fui-TableCellLayout__main": {
 			display: "flex",
 			alignItems: "center",
 			gap: tokens.spacingHorizontalXXS,
 			overflow: "hidden"
 		},
 
-		"& a":
-		{
+		"& a": {
 			textOverflow: "ellipsis"
 		}
 	},
-	popoverSurface:
-	{
+	popoverSurface: {
 		display: "flex",
 		flexFlow: "column",
 		gap: tokens.spacingVerticalXS,
 		alignItems: "flex-start",
 		overlfow: "hidden",
 
-		"& a":
-		{
+		"& a": {
 			overflowWrap: "anywhere"
 		}
 	},
-	popoverRow:
-	{
+	popoverRow: {
 		display: "flex",
 		gap: tokens.spacingHorizontalS,
 		alignItems: "center",
 		minHeight: "24px"
 	},
-	tagsContainer:
-	{
+	tagsContainer: {
 		display: "flex",
 		flexFlow: "row wrap",
 		gap: tokens.spacingHorizontalXS,
 		marginTop: tokens.spacingVerticalS
 	},
-	hidden:
-	{
+	hidden: {
 		display: "none"
 	}
 });

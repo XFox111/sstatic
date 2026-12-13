@@ -1,4 +1,18 @@
-import { Button, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, Field, Input, makeStyles, MessageBar, MessageBarBody, Spinner, tokens } from "@fluentui/react-components";
+import {
+	Button,
+	DialogActions,
+	DialogBody,
+	DialogContent,
+	DialogSurface,
+	DialogTitle,
+	Field,
+	Input,
+	makeStyles,
+	MessageBar,
+	MessageBarBody,
+	Spinner,
+	tokens
+} from "@fluentui/react-components";
 import { Rename20Regular } from "@fluentui/react-icons";
 import { useMemo, useState } from "react";
 import { files, type DirectoryChild, type ItemType } from "../../api";
@@ -6,10 +20,10 @@ import type { DialogProps } from "../../contexts/DialogContext";
 import useFiles from "../hooks/useFiles";
 import { validateFilename } from "../utils";
 
-export default function EditFileDialog(
-	{ close, ...props }: DialogProps<EditFileDialogProps, DirectoryChild | null>
-): React.ReactElement
-{
+export default function EditFileDialog({
+	close,
+	...props
+}: DialogProps<EditFileDialogProps, DirectoryChild | null>): React.ReactElement {
 	const { currentFolder } = useFiles();
 
 	const [name, setName] = useState<string>(props.item ? props.item.name : "");
@@ -24,30 +38,20 @@ export default function EditFileDialog(
 
 	const cls = useStyles();
 
-	async function onSubmit(event: React.SubmitEvent<HTMLFormElement>): Promise<void>
-	{
+	async function onSubmit(event: React.SubmitEvent<HTMLFormElement>): Promise<void> {
 		event.preventDefault();
 
-		if (!canSubmit)
-			return;
+		if (!canSubmit) return;
 
 		setBusy(true);
 		setError(null);
 
 		const [success, result] = props.item
-			? await files.move(
-				props.item.path,
-				currentFolder.path ? currentFolder.path + "/" + name : name
-			)
-			: await files.create(
-				currentFolder.path,
-				{ name, type: props.type }
-			);
+			? await files.move(props.item.path, currentFolder.path ? currentFolder.path + "/" + name : name)
+			: await files.create(currentFolder.path, { name, type: props.type });
 
-		if (success)
-			close(result);
-		else
-		{
+		if (success) close(result);
+		else {
 			setError(result.detail || result.title);
 			setBusy(false);
 		}
@@ -62,29 +66,32 @@ export default function EditFileDialog(
 							? "Rename"
 							: props.type === "directory"
 								? "Create an empty folder"
-								: "Create an empty file"
-						}
+								: "Create an empty file"}
 					</DialogTitle>
 					<DialogContent className={cls.content}>
-						<Field label="Name" hint="Case-sensitive" required
+						<Field
+							label="Name"
+							hint="Case-sensitive"
+							required
 							validationMessage={isValid ? undefined : "Invalid name"}
 						>
-							<Input required
-								value={name} onChange={(_, data) => setName(data.value)}
+							<Input
+								required
+								value={name}
+								onChange={(_, data) => setName(data.value)}
 								contentBefore={<Rename20Regular />}
 								placeholder="Enter your new name"
-								disabled={busy} />
+								disabled={busy}
+							/>
 						</Field>
-						{error &&
+						{error && (
 							<MessageBar intent="error">
 								<MessageBarBody>{error}</MessageBarBody>
 							</MessageBar>
-						}
+						)}
 					</DialogContent>
 					<DialogActions>
-						{busy &&
-							<Spinner size="tiny" />
-						}
+						{busy && <Spinner size="tiny" />}
 						<Button appearance="primary" type="submit" disabled={busy || !canSubmit}>
 							{props.item ? "Rename" : "Create"}
 						</Button>
@@ -99,13 +106,11 @@ export default function EditFileDialog(
 }
 
 const useStyles = makeStyles({
-	content:
-	{
+	content: {
 		display: "flex",
 		flexFlow: "column",
 		gap: tokens.spacingVerticalS
 	}
 });
 
-export type EditFileDialogProps =
-	{ item: DirectoryChild; } | { type: ItemType; item?: undefined; };
+export type EditFileDialogProps = { item: DirectoryChild } | { type: ItemType; item?: undefined };
