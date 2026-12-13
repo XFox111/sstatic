@@ -8,6 +8,10 @@ Host = *
 Prefix = /
 EnableOpenApi =
 
+; [App:AllowedProxies]
+; 0 = 10.0.0.0/8
+; 1 = 192.168.0.0/16
+
 [App:Shortener]
 Host = *
 Prefix = /
@@ -19,10 +23,7 @@ Host = *
 Prefix = /
 MaxFileUploadSize = 0
 
-; [App:AllowedProxies]
-; 0 = 10.0.0.0/8
-; 1 = 192.168.0.0/16
-
+; Use either OIDC or Password authentication, not both. If both are configured, OIDC will take precedence.
 [Auth:Oidc]
 Configuration =
 ClientId =
@@ -30,7 +31,7 @@ ClientSecret =
 
 ; [Auth:Password]
 ; Username =
-; Password =
+; Password = ; Not recommended. Use PasswordHash instead.
 ; PasswordHash =
 
 ; [Analytics:Plausible]
@@ -38,7 +39,7 @@ ClientSecret =
 ; DomainName =
 
 ; [Analytics:GoogleAnalytics]
-; MeasurementId = G-XXXXXXXXXX
+; MeasurementId =
 ; ApiSecret =
 ; Endpoint = https://www.google-analytics.com/mp/collect
 
