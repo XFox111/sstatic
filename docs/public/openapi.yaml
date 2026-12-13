@@ -24,6 +24,30 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetUserResponse'
+        '401':
+          description: Authentication is required.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.2
+                title: Unauthorized
+                status: 401
+                traceId: 00-00000000000000000000000000000000-0000000000000000-00
+        '403':
+          description: Authenticated user is not allowed to access this resource.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.4
+                title: Forbidden
+                status: 403
+                traceId: 00-00000000000000000000000000000000-0000000000000000-00
+      security:
+        - Bearer: [ ]
   /auth/login:
     get:
       tags:
@@ -54,23 +78,36 @@ paths:
               $ref: '#/components/schemas/LoginRequest'
         required: true
       responses:
-        '200':
+        '204':
           description: User successfully logged in.
-        '400':
+        '401':
           description: Incorrect username or password.
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemDetails'
               example:
-                type: https://tools.ietf.org/html/rfc9110#section-15.5.5
-                title: One or more validation errors occured.
-                status: 400
-                detail: string
-                errors:
-                  field:string:
-                    - error:string
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.2
+                title: Unauthorized
+                status: 401
                 traceId: 00-00000000000000000000000000000000-0000000000000000-00
+        '403':
+          description: Password authentication is not available.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.4
+                title: Forbidden
+                status: 403
+                traceId: 00-00000000000000000000000000000000-0000000000000000-00
+        '429':
+          description: Rate limit exceeded.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
   /auth/oidc-signin:
     post:
       tags:
@@ -141,7 +178,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GetRuntimeInfoResponse'
-  /api/links:
+  /api/version:
+    get:
+      tags:
+        - Public
+      summary: Get version information
+      description: 'Retrieve version information (number, commit, date) for the current build'
+      operationId: GetVersion
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionResponse'
+  /api/shortener/visits:
+    delete:
+      tags:
+        - Links
+      summary: Reset visits counter for all links
+      description: Reset visits counter for all short links.
+      operationId: ResetVisits
+      responses:
+        '204':
+          description: Counters were reset.
+        '401':
+          description: Authentication is required.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.2
+                title: Unauthorized
+                status: 401
+                traceId: 00-00000000000000000000000000000000-0000000000000000-00
+        '403':
+          description: Authenticated user is not allowed to access this resource.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.4
+                title: Forbidden
+                status: 403
+                traceId: 00-00000000000000000000000000000000-0000000000000000-00
+      security:
+        - Bearer: [ ]
+  /api/shortener/links:
     get:
       tags:
         - Links
@@ -272,7 +357,7 @@ paths:
                 traceId: 00-00000000000000000000000000000000-0000000000000000-00
       security:
         - Bearer: [ ]
-  '/api/links/{slug}':
+  '/api/shortener/links/{slug}':
     get:
       tags:
         - Links
@@ -900,13 +985,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              required:
-                - file
-              type: object
-              properties:
-                file:
-                  description: The file to upload.
-                  $ref: '#/components/schemas/IFormFile'
+              $ref: '#/components/schemas/IFormFile'
         required: true
       responses:
         '201':
@@ -915,6 +994,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FileDetails'
+        '400':
+          description: The request is invalid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.5
+                title: One or more validation errors occured.
+                status: 400
+                detail: string
+                errors:
+                  field:string:
+                    - error:string
+                traceId: 00-00000000000000000000000000000000-0000000000000000-00
         '404':
           description: Directory not found.
           content:
@@ -927,6 +1021,17 @@ paths:
                 status: 404
                 detail: string
                 traceId: 00-00000000000000000000000000000000-0000000000000000-00
+        '413':
+          description: File size exceeds maximum allowed size.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                type: https://tools.ietf.org/html/rfc9110#section-15.5.14
+                title: Content Too Large
+                status: 413
+                traceId: 00-35227ce678a44ece01c8010a5d34d1ae-45f021bc08b6372a-02
         '401':
           description: Authentication is required.
           content:
@@ -1191,7 +1296,7 @@ components:
             - integer
             - string
           description: Maximum file size for uploading in bytes.
-          format: int32
+          format: int64
       description: Static files component configuration.
     GetRuntimeInfoResponse:
       required:
@@ -1520,6 +1625,23 @@ components:
             type: array
             items:
               type: string
+    VersionResponse:
+      required:
+        - version
+        - commit
+        - date
+      type: object
+      properties:
+        version:
+          type: string
+          description: Version number of the current build.
+        commit:
+          type: string
+          description: Git SHA256 commit hash from which the app was built.
+        date:
+          type: string
+          description: ISO-8601 UTC date when the build was created.
+      description: A response model containing version information.
   securitySchemes:
     Bearer:
       type: http
