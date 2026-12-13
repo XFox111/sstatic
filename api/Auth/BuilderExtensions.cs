@@ -25,6 +25,9 @@ public static class BuilderExtensions
 
 		builder.Services.AddSingleton(authConfig);
 
+		if (authConfig.Oidc is null && authConfig.Password is null)
+			throw new ArgumentException("Either password or OIDC authentication must be configured.");
+
 		if (authConfig.Oidc is not null)
 		{
 			if (string.IsNullOrEmpty(authConfig.Oidc.Configuration) ||
@@ -50,7 +53,8 @@ public static class BuilderExtensions
 					}
 				);
 		}
-		else if (authConfig.Password is not null)
+
+		if (authConfig.Password is not null)
 		{
 			if (string.IsNullOrEmpty(authConfig.Password.Username))
 				throw new ArgumentException("Password authentication username is required.");
@@ -68,8 +72,6 @@ public static class BuilderExtensions
 					.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
 					.AddCookieScheme(appPrefix);
 		}
-		else
-			throw new ArgumentException("Either password or OIDC authentication must be configured.");
 	}
 
 	private static AuthenticationBuilder AddCookieScheme(this AuthenticationBuilder builder, string apiPrefix) =>

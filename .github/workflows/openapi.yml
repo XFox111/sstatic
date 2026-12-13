@@ -25,10 +25,11 @@ jobs:
                     --build-arg COMMIT=dev .
 
                   docker run --rm -d --name sstatic -p 8080:8080 \
-                    -e SSTATIC_AUTH_USERNAME=test \
-                    -e SSTATIC_OIDC_CONFIGURATION=https://example.com/.well-known/openid-configuration \
-                    -e SSTATIC_OIDC_CLIENT_ID=test \
-                    -e SSTATIC_ENABLE_OPENAPI=true \
+                    -e Auth__Password__Username=test \
+                    -e Auth__Password__Password=test \
+                    -e Auth__Oidc__Configuration=https://example.com/.well-known/openid-configuration \
+                    -e Auth__Oidc__ClientId=test \
+                    -e App__EnableOpenApi=true \
                     xfox111/sstatic:latest
 
                   sleep 10;

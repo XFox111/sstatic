@@ -24,5 +24,8 @@ jobs:
             - run: npm run build
               working-directory: docs
 
+            - run: npm run format:check
+              working-directory: docs
+
             - run: npm audit
               working-directory: docs
