@@ -27,5 +27,5 @@ export type FilesConfig =
 {
 	host: string;
 	prefix: string;
-	maxFileSize: number;
+	maxFileUploadSize: number;
 }
