@@ -41,12 +41,9 @@ RUN apk add --no-cache \
 WORKDIR /app
 
 COPY entrypoint.sh ./
-RUN chmod +x entrypoint.sh && \
-	mkdir /data/ && \
-	chown -R $APP_UID:$APP_UID /data
+RUN chmod +x entrypoint.sh
 
 COPY --from=dotnet-builder /app/build ./
 
-USER $APP_UID
 EXPOSE 8080
 ENTRYPOINT ["./entrypoint.sh"]

@@ -17,8 +17,6 @@ using SStatic.Shortener.Middleware;
 using SStatic.StaticFiles;
 using SStatic.StaticFiles.Middleware;
 using SStatic.Services;
-using SStatic.Shortener.Services;
-using SStatic.Analytics.Services;
 
 if (args.FirstOrDefault()?.Equals("hash-password") ?? false)
 {
@@ -30,16 +28,23 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddIniFile("config.ini", optional: true, reloadOnChange: false);
 
+// Get main configuration
+AppConfig appConfig = builder.Configuration.GetSection("App").Get<AppConfig>() ?? new();
+
+if (args.FirstOrDefault()?.Equals("get-root") ?? false)
+{
+	Console.WriteLine(appConfig.DataRoot);
+	return;
+}
+
+appConfig.EnableOpenApi ??= builder.Environment.IsDevelopment();
+builder.Services.AddSingleton(appConfig);
+
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.ConfigureHttpJsonOptions(options =>
 	options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower))
 );
-
-// Get main configuration
-AppConfig appConfig = builder.Configuration.GetSection("App").Get<AppConfig>() ?? new();
-appConfig.EnableOpenApi ??= builder.Environment.IsDevelopment();
-builder.Services.AddSingleton(appConfig);
 
 // Configure database connection
 builder.Services.AddDbContext<DatabaseContext>(options =>

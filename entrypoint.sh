@@ -139,8 +139,13 @@ if [ -n "$GOOGLE_ANALYTICS_ENDPOINT" ]; then
 	echo "GOOGLE_ANALYTICS_ENDPOINT=$GOOGLE_ANALYTICS_ENDPOINT"
 fi
 
-echo "Ensuring data directories exist..."
-mkdir -p "$App__DataRoot/{files,links}"
+DATA_ROOT="$(dotnet SStatic.dll get-root)"
+
+echo "DATA_ROOT=$DATA_ROOT"
+
+echo "Ensuring data directories exist and have proper ownership..."
+mkdir -p "$DATA_ROOT"
+chown -R $APP_UID:$APP_UID $DATA_ROOT
 
 echo "Starting SStatic..."
-dotnet SStatic.dll "$@"
+exec su - app -c "cd /app; dotnet SStatic.dll $@"
