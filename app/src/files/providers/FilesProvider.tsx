@@ -76,13 +76,14 @@ export default function FilesProvider({ children }: React.PropsWithChildren): Re
 		for (const file of fileList)
 		{
 			console.log(file);
-			const maxFileSize: number = filesConfig.maxFileSize;
+			const maxFileSize: number = filesConfig.maxFileUploadSize;
 
 			if (maxFileSize > 0 && file.size > maxFileSize)
 				toaster.dispatchToast(
 					<Toast>
 						<ToastTitle>File size of "{file.name}" exceeds {bytesToSize(maxFileSize)}</ToastTitle>
-					</Toast>
+					</Toast>,
+					{ intent: "error" }
 				);
 			else
 				files.push(file);
