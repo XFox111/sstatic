@@ -1,0 +1,34 @@
+{
+	"timestamp": "{{ timestamp | date.to_string '%FT%T%Z' }}",
+	"url": "{{ url }}",
+	"dead_link": {{ dead_link }},
+	"ip": "{{ ip }}",
+	"is_crawler": {{ is_crawler }},
+	"user_agent": "{{ user_agent }}",
+	"lang": "{{ lang }}",
+	"referer": "{{ referer }}",
+	"tags": [
+		{{~ for tag in tags ~}}
+		"{{ tag }}"{{ if !for.last }},{{ end }}
+		{{~ end ~}}
+	],
+	"has_geodata": {{ has_geodata }},
+	"geodata": {{ if has_geodata }}{
+		"country_code": "{{ country_code }}",
+		"city": "{{ city }}",
+		"state": "{{ state }}",
+	}{{ else }}null{{ end }},
+	"device": {
+		"name": "{{ device }}",
+		"operating_system": "{{ operating_system }}",
+		"os_version": "{{ os_version }}",
+		"browser": "{{ browser }}",
+		"browser_version": "{{ browser_version }}"
+	},
+	"utm": {
+		"utm_source": "{{ utm_source }}",
+		"utm_medium": "{{ utm_medium }}",
+		"utm_campaign": "{{ utm_campaign }}",
+		"utm_term": "{{ utm_term }}"
+	}
+}
