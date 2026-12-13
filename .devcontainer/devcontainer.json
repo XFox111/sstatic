@@ -23,6 +23,9 @@
 			"npmVersion": "latest",
 			"pnpmVersion": "none",
 			"nvmVersion": "latest"
+		},
+		"ghcr.io/devcontainers-community/npm-features/prettier:1": {
+			"version": "latest"
 		}
 	},
 

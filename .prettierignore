@@ -1,0 +1,16 @@
+.devcontainer/devcontainer-lock.json
+
+# .NET project
+**/*.cs
+**/appsettings.Development.json
+bin/
+obj/
+out/
+
+# Vite
+cache
+dist/
+node_modules/
+
+# Docs
+openapi.yaml
