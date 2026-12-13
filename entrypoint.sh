@@ -19,4 +19,4 @@ mkdir -p "$DATA_ROOT"
 chown -R $APP_UID:$APP_UID $DATA_ROOT
 
 echo "Starting SStatic..."
-exec su - app -c "cd /app; dotnet SStatic.dll $@"
+exec su -p app -c "cd /app; dotnet SStatic.dll $@"
