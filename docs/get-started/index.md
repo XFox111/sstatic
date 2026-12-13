@@ -36,8 +36,8 @@ If you want to quickly test sstatic, you can use the following command:
 ```bash
 docker run -d --name sstatic \
     -p 8080:8080 \
-    -e 'SSTATIC_AUTH_USERNAME=admin' \
-    -e 'SSTATIC_AUTH_PASSWORD=admin' \
+    -e 'Auth__Password__Username=admin' \
+    -e 'Auth__Password__Password=admin' \
     xfox111/sstatic:latest
 ```
 

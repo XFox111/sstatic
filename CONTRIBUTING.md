@@ -77,12 +77,16 @@ Following options are required to set up the project:
 	...
 	"App": {
 		"DataRoot": "./data",     // Folder for data storage
-
-		// Path prefixes. Required to avoid conflicts with shortener and file server endpoints when using the same domain/hostname.
-		"AppPrefix": "/_",        // Base path for the application.
-		"ShortenerPrefix": "/s",  // Path prefix for the shortener endpoints.
-		"FilesPrefix": "/static", // Path prefix for the file server endpoints.
-		...
+		"Host": "*",
+		"Prefix": "/_",           // Base path for the admin application
+		"Shortener": {
+			"Host": "*",
+			"Prefix": "/s"
+		},
+		"Files": {
+			"Host": "*",
+			"Prefix": "/static"
+		}
 	},
 	"Auth": {
 		"Password": {

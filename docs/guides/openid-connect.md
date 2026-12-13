@@ -10,11 +10,11 @@ This guide will walk you through the steps to set up OpenID authentication for y
 
 Throughout this guide we use `<host>` template that you will need to replace with absolute URL to your sstatic instance admin app (including its path).
 
-For example, if you have set `SSTATIC_APP_HOST` to `example.com` and `SSTATIC_APP_PREFIX` to `/_`, you will need to replace `<host>` with `https://example.com/_`. And, for example, the result callback URL should be `https://example.com/_/auth/oidc_signin`.
+For example, if you have set `App:Host` to `example.com` and `App:Prefix` to `/_`, you will need to replace `<host>` with `https://example.com/_`. And, for example, the result callback URL should be `https://example.com/_/auth/oidc_signin`.
 
 ## Create an OIDC Client
 
-First, you need to create an OIDC client for your sstatic instance. Here're guide for some of the popular identity providers:
+First, create an OIDC client for your sstatic instance. Here are guides for some popular identity providers:
 
 > [!IMPORTANT]
 > Your sstatic instance must be able to reach your identity provider in order to fetch configuration.
@@ -62,14 +62,16 @@ Go to your `.env`, `appsettings.json`, or `config.ini` file and update following
 
 ::: code-group
 
-```dotenv [.env]
-SSTATIC_AUTH_USERNAME=admin # [!code --]
-SSTATIC_AUTH_PASSWORD_HASH=#password_hash # [!code --]
-SSTATIC_AUTH_PASSWORD= # [!code --]
-SSTATIC_OIDC_CONFIGURATION=#YOUR_OIDC_DISCOVERY_URL_HERE# # [!code ++]
-SSTATIC_OIDC_CLIENT_ID=#YOUR_CLIENT_ID_HERE# # [!code ++]
-SSTATIC_OIDC_CLIENT_SECRET=#YOUR_CLIENT_SECRET_HERE# # [!code ++]
-...
+```ini [config.ini]
+[Auth:Password] ; [!code --]
+Username = admin ; [!code --]
+Password = ; [!code --]
+PasswordHash = password_hash ; [!code --]
+[Auth:Oidc] ; [!code ++]
+Configuration = YOUR_OIDC_DISCOVERY_URL_HERE ; [!code ++]
+ClientId = YOUR_CLIENT_ID_HERE ; [!code ++]
+ClientSecret = YOUR_CLIENT_SECRET_HERE ; [!code ++]
+; ...
 ```
 
 ```jsonc [appsettings.json]
@@ -81,25 +83,23 @@ SSTATIC_OIDC_CLIENT_SECRET=#YOUR_CLIENT_SECRET_HERE# # [!code ++]
 			"PasswordHash": "password_hash" // [!code --]
 		} // [!code --]
 		"Oidc": { // [!code ++]
-			"Configuration": "YOUR_ODIC_DISCOVERY_URL_HERE", // [!code ++]
+			"Configuration": "YOUR_OIDC_DISCOVERY_URL_HERE", // [!code ++]
 			"ClientId": "YOUR_CLIENT_ID_HERE", // [!code ++]
 			"ClientSecret": "YOUR_CLIENT_SECRET_HERE" // [!code ++]
 		} // [!code ++]
 	},
-	...
+	// ...
 }
 ```
 
-```ini [config.ini]
-[Auth:Password] ; [!code --]
-Username = admin ; [!code --]
-Password = ; [!code --]
-PasswordHash = password_hash ; [!code --]
-[Auth:Oidc] ; [!code ++]
-Configuration = YOUR_ODIC_DISCOVERY_URL_HERE ; [!code ++]
-ClientId = YOUR_CLIENT_ID_HERE ; [!code ++]
-ClientSecret = YOUR_CLIENT_SECRET_HERE ; [!code ++]
-...
+```dotenv [.env]
+Auth__Password__Username=admin # [!code --]
+Auth__Password__Password=#password_hash # [!code --]
+Auth__Password__PasswordHash= # [!code --]
+Auth__Oidc__Configuration=#YOUR_OIDC_DISCOVERY_URL_HERE# # [!code ++]
+Auth__Oidc__ClientId=#YOUR_CLIENT_ID_HERE# # [!code ++]
+Auth__Oidc__ClientSecret=#YOUR_CLIENT_SECRET_HERE# # [!code ++]
+# ...
 ```
 
 :::
@@ -118,7 +118,7 @@ sstatic does not have any built-in access control features. By default, any user
 
 If you want to restrict access to specific users, you can use your identity provider's features to limit access to your OIDC client.
 
-Here're some examples:
+Here are some examples:
 
 ### Pocket ID
 

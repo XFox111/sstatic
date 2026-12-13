@@ -5,7 +5,7 @@ sstatic comes with a built-in `robots.txt` file that is designed to prevent sear
 > [!IMPORTANT]
 > The `robots.txt` file does not guarantee that web crawlers will respect its rules.
 
-This file is served at the root path on any host, and ignores `SSTATIC_*_HOST` and `SSTATIC_*_PREFIX` variables.
+This file is served at the root path on any host, and ignores `Host` and `Prefix` variables.
 
 Default `robots.txt` file contains the following text:
 
