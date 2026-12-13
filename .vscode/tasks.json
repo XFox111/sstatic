@@ -1,0 +1,120 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build: api",
+			"group": "build",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"${workspaceFolder}/api/SStatic.slnx",
+				"/property:GenerateFullPaths=true",
+				"/consoleloggerparameters:NoSummary;ForceNoAlign"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/api/"
+			},
+			"problemMatcher": "$msCompile"
+		},
+		{
+			"label": "watch: api",
+			"type": "process",
+			"command": "dotnet",
+			"args": ["watch", "run", "--project", "${workspaceFolder}/api/SStatic.csproj"],
+			"isBackground": true,
+			"options": {
+				"cwd": "${workspaceFolder}/api/"
+			},
+			"problemMatcher": "$msCompile"
+		},
+		{
+			"label": "build: client",
+			"group": "build",
+			"type": "npm",
+			"script": "build",
+			"path": "app",
+			"problemMatcher": [],
+		},
+		{
+			"label": "build: docs",
+			"group": "build",
+			"type": "npm",
+			"script": "build",
+			"path": "docs",
+			"problemMatcher": [],
+		},
+		{
+			"label": "watch: docs",
+			"type": "npm",
+			"script": "dev",
+			"path": "docs",
+			"isBackground": true,
+			"problemMatcher": [],
+		},
+		{
+			"label": "format: api",
+			"type": "process",
+			"command": "dotnet",
+			"args": ["format", "${workspaceFolder}/api/SStatic.slnx"],
+			"options": {
+				"cwd": "${workspaceFolder}/api/"
+			},
+			"problemMatcher": "$msCompile"
+		},
+		{
+			"label": "restore: api",
+			"type": "process",
+			"command": "dotnet",
+			"args": ["restore", "${workspaceFolder}/api/SStatic.slnx"],
+			"options": {
+				"cwd": "${workspaceFolder}/api/"
+			},
+			"problemMatcher": "$msCompile"
+		},
+		{
+			"label": "restore: client",
+			"type": "process",
+			"command": "npm",
+			"args": ["install"],
+			"options": {
+				"cwd": "${workspaceFolder}/app/"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "restore: docs",
+			"type": "process",
+			"command": "npm",
+			"args": ["install"],
+			"options": {
+				"cwd": "${workspaceFolder}/docs/"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "format: prettier",
+			"type": "process",
+			"command": "prettier",
+			"args": ["--write", "."],
+			"problemMatcher": []
+		},
+		{
+			"label": "lint: client",
+			"type": "npm",
+			"script": "lint",
+			"path": "app",
+			"problemMatcher": []
+		},
+		{
+			"label": "lint & format",
+			"dependsOn": ["lint: client", "format: prettier", "format: api"],
+			"problemMatcher": []
+		},
+		{
+			"label": "restore",
+			"dependsOn": ["restore: client", "restore: docs", "restore: api"],
+			"problemMatcher": []
+		}
+	]
+}
