@@ -3,7 +3,7 @@
 sstatic comes with a built-in `robots.txt` file that is designed to prevent search engines and AI systems from indexing the content of your sstatic instance.
 
 > [!IMPORTANT]
-> The `robots.txt` file does not guarantee that web crawlers will repsect its rules.
+> The `robots.txt` file does not guarantee that web crawlers will respect its rules.
 
 This file is served at the root path on any host, and ignores `SSTATIC_*_HOST` and `SSTATIC_*_PREFIX` variables.
 
