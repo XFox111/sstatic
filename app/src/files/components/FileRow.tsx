@@ -23,8 +23,8 @@ export default function FileRow({ item, className, children }: FileRowProps): Re
 
 	return (
 		<DataGridRow<DirectoryChild>
-			// @ts-expect-error Invalid ref type
 			draggable
+			// @ts-expect-error Invalid ref type
 			ref={useMergedRefs(dragRef, dropRef)}
 			className={mergeClasses(isCut && cls.cutRow, dropzoneClassName, className && className)}
 			data-path={item.path}
