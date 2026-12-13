@@ -67,6 +67,15 @@ public class OperationTransformer : IOpenApiOperationTransformer
 				["traceId"] = JsonValue.Create("00-00000000000000000000000000000000-0000000000000000-00")
 			});
 
+		GetMediaTypeOrDefault(operation, StatusCodes.Status413PayloadTooLarge, "application/problem+json")?
+			.Example = new JsonObject(new Dictionary<string, JsonNode?>
+			{
+				["type"] = JsonValue.Create("https://tools.ietf.org/html/rfc9110#section-15.5.14"),
+				["title"] = JsonValue.Create("Content Too Large"),
+				["status"] = JsonValue.Create(StatusCodes.Status413PayloadTooLarge),
+				["traceId"] = JsonValue.Create("00-35227ce678a44ece01c8010a5d34d1ae-45f021bc08b6372a-02")
+			});
+
 		GetMediaTypeOrDefault(operation, StatusCodes.Status404NotFound, "application/problem+json")?
 			.Example = new JsonObject(new Dictionary<string, JsonNode?>
 			{
