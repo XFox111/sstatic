@@ -117,6 +117,8 @@ public static class BuilderExtensions
 				foreach (Claim claim in claims)
 					context.Principal.Identities.First().AddClaim(new(claim.Type, claim.Value));
 
+				context.Response.StatusCode = StatusCodes.Status204NoContent;
+
 				return Task.CompletedTask;
 			};
 		});
