@@ -59,9 +59,10 @@ Enables or disables the OpenAPI specification and Scalar endpoints.
 - **Type:** `CIDR[]`
 - **Default value:** `[]`
 
-CIDR ranges of trusted reverse proxies. Forwarded headers from these proxy addresses can be used to determine the
-original request details, including the client IP address. If no ranges are configured, the app will trust headers from
-any source.
+CIDR ranges of trusted reverse proxies. Forwarded headers are accepted only from these proxy addresses to determine
+original request details, including the client IP address. If no ranges are configured, only loopback proxies are
+trusted (`127.0.0.0/8`). To enable forwarded headers behind a reverse proxy, explicitly set `App:AllowedProxies` to the
+proxy CIDR ranges.
 
 ---
 

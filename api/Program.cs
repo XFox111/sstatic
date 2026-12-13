@@ -94,7 +94,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 	options.ForwardedHeaders = ForwardedHeaders.All;
 
 	if (appConfig.AllowedProxies.Length < 1)
-		options.KnownIPNetworks.Add(IPNetwork.Parse("0.0.0.0/0"));
+		options.KnownIPNetworks.Add(IPNetwork.Parse("127.0.0.0/8"));
 	else
 		foreach (string cidr in appConfig.AllowedProxies)
 			if (IPNetwork.TryParse(cidr, out IPNetwork network))

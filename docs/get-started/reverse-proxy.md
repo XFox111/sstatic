@@ -9,7 +9,7 @@ sstatic uses forwarded headers to determine the original client IP and protocol.
 connects directly to sstatic to `App:AllowedProxies`. Use the narrowest range that covers your proxy; do not trust
 networks that include untrusted clients.
 
-By default, sstatic accepts headers from any source.
+By default, sstatic accepts headers only from loopback (`127.0.0.0/8`).
 
 ::: code-group
 
