@@ -134,8 +134,10 @@ Before submitting a pull request, please ensure that:
 - Your PR has a detailed description and mentions the issue it resolves.
 - You have run formatters:
 	```bash
-	# For API project
+	# .NET formatter
 	dotnet format api/SStatic.slnx
-	# For the frontend project
-	npm run format
+	# Prettier
+	npx prettier --write .
+	# ESLint
+	cd app && npm run lint
 	```
