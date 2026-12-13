@@ -17,6 +17,8 @@ using SStatic.Shortener.Middleware;
 using SStatic.StaticFiles;
 using SStatic.StaticFiles.Middleware;
 using SStatic.Services;
+using SStatic.Shortener.Services;
+using SStatic.Analytics.Services;
 
 if (args.FirstOrDefault()?.Equals("hash-password") ?? false)
 {
@@ -86,7 +88,9 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
 	options.ForwardedHeaders = ForwardedHeaders.All;
 
-	if (appConfig.AllowedProxies.Length > 0)
+	if (appConfig.AllowedProxies.Length < 1)
+		options.KnownIPNetworks.Add(IPNetwork.Parse("0.0.0.0/0"));
+	else
 		foreach (string cidr in appConfig.AllowedProxies)
 			if (IPNetwork.TryParse(cidr, out IPNetwork network))
 				options.KnownIPNetworks.Add(network);
