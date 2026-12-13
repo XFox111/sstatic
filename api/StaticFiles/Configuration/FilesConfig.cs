@@ -18,5 +18,5 @@ public class FilesConfig
 	/// <summary>
 	/// Maximum file size for uploading in bytes.
 	/// </summary>
-	public int MaxFileUploadSize { get; set; } = 0;
+	public long MaxFileUploadSize { get; set; } = 0;
 }

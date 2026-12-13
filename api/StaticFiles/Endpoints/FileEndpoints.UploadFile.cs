@@ -94,7 +94,7 @@ public static partial class FileEndpoints
 							{
 								if (
 									config.MaxFileUploadSize > 0 &&
-									totalBytes > config.MaxFileUploadSize - (long)bytesRead
+									totalBytes > config.MaxFileUploadSize - bytesRead
 								)
 									return Results.Problem($"File size exceeds {config.MaxFileUploadSize} bytes",
 										statusCode: StatusCodes.Status413PayloadTooLarge);
