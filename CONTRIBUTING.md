@@ -44,7 +44,7 @@ I have manually reviewed and tested it before submitting.
 ```
 
 > [!IMPORTANT]
-> Even if you have not used AI tools, you still need to note that in the PR descrption.
+> Even if you have not used AI tools, you still need to note that in the PR description.
 >
 > PR description template already includes everything you need.
 
@@ -59,7 +59,7 @@ Following tools are needed to set up your development environment:
 
 - .NET SDK 10.0
 - Node.js 26 with npm (required for building frontend and docs)
-- Docker (required for building a comlete image)
+- Docker (required for building a complete image)
 - `dotnet-ef` tool (required for database migrations)
 - VS Code (highly recommended)
 
@@ -127,11 +127,11 @@ Before submitting a pull request, please ensure that:
 	feat(auth): add support for OIDC authentication
 	build(deps): update dependencies to latest versions
 	```
-- You PR has a detailed description and mentions the issue it resolves.
+- Your PR has a detailed description and mentions the issue it resolves.
 - You have run formatters:
 	```bash
 	# For API project
 	dotnet format api/SStatic.slnx
-	# For frontend or docs projects
+	# For the frontend project
 	npm run format
 	```

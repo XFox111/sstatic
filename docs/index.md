@@ -28,7 +28,7 @@ features:
   - title: OIDC support out of the box
     details: Already have an identity provider? sstatic can integrate with it easily
   - title: Bring your own analytics
-    details: sstatic intergrates with several popular analytics providers (including open source ones) to help you better understand your users
+    details: sstatic integrates with several popular analytics providers (including open source ones) to help you better understand your users
   - title: Built with Docker
     details: Deploy sstatic in a few minutes with Docker and Docker Compose
 ---

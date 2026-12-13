@@ -17,7 +17,7 @@ A simple self-hosted URL shortener and a file server.
 - **Static file server**: Want to share your work with the world? Serve your static files in a few clicks
 - **Multi-domain support**: Serve your short links and static files on different domains with a single sstatic instance
 - **OIDC support out of the box**: Already have an identity provider? sstatic can integrate with it easily
-- **Bring your own analytics**: sstatic intergrates with several popular analytics providers (including open source ones) to help you better understand your users
+- **Bring your own analytics**: sstatic integrates with several popular analytics providers (including open source ones) to help you better understand your users
 - **Built with Docker**: Deploy sstatic in a few minutes with Docker and Docker Compose
 - PWA application
 - Built-in `robots.txt` to prevent indexing and AI usage

@@ -16,7 +16,7 @@ Resolves: #issue_number
 ## AI usage disclosure
 
 <!--
-	If you have used AI tools to assist in the creation of this pull request in any meaningful capcity,
+	If you have used AI tools to assist in the creation of this pull request in any meaningful capacity,
 	describe how they were used here.
 
 	Refer to https://github.com/xfox111/sstatic/blob/main/CONTRIBUTING.md#ai-usage-policy
