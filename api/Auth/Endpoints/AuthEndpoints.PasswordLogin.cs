@@ -56,7 +56,7 @@ public static partial class AuthEndpoints
 			.WithProblem(StatusCodes.Status401Unauthorized, "Incorrect username or password.")
 			.WithProblem(StatusCodes.Status403Forbidden, "Password authentication is not available.")
 			.WithProblem(StatusCodes.Status429TooManyRequests, "Rate limit exceeded.")
-			.WithStatusCode(StatusCodes.Status200OK, "User successfully logged in.");
+			.WithStatusCode(StatusCodes.Status204NoContent, "User successfully logged in.");
 }
 
 /// <summary>
