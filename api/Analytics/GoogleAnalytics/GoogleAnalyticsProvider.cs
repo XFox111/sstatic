@@ -53,8 +53,10 @@ public class GoogleAnalyticsProvider(
 			ClientInfo agentInfo = uaParser.Parse(report.UserAgent);
 
 			GoogleAnalyticsRequest payload = new(
+				ClientId: GetClientId(report.IpAddress, report.UserAgent),
 				Device: CreateDeviceInfo(agentInfo, report.Language),
 				UserLocation: CreateUserLocation(geoService.GetRecord(report.IpAddress)),
+				// ValidationBehavior: "ENFORCE_RECOMMENDATIONS",
 				Events:
 				[
 					new GoogleAnalyticsEvent(
@@ -79,6 +81,17 @@ public class GoogleAnalyticsProvider(
 		}
 	}
 
+	private static string GetClientId(string ipAddress, string userAgent)
+	{
+		byte[] hash = SHA256.HashData(
+			Encoding.UTF8.GetBytes($"{ipAddress}|{userAgent}"));
+
+		uint first = BitConverter.ToUInt32(hash, 0) & 0x7FFFFFFF;
+		uint second = BitConverter.ToUInt32(hash, 4) & 0x7FFFFFFF;
+
+		return $"{first + 1}.{second + 1}";
+	}
+
 	private static GoogleAnalyticsDevice CreateDeviceInfo(ClientInfo agentInfo, string? language)
 	{
 		string deviceFamily = agentInfo.Device.Family;
@@ -96,7 +109,7 @@ public class GoogleAnalyticsProvider(
 			Language: language,
 			OperatingSystem: EmptyToNull(agentInfo.OS.Family),
 			OperatingSystemVersion: FormatVersion(agentInfo.OS.Major, agentInfo.OS.Minor, agentInfo.OS.Patch),
-			Model: EmptyToNull(agentInfo.Device.Model),
+			Model: EmptyToNull(agentInfo.Device.Model) ?? "Unknown",
 			Brand: EmptyToNull(agentInfo.Device.Brand),
 			Browser: EmptyToNull(agentInfo.UA.Family),
 			BrowserVersion: FormatVersion(agentInfo.UA.Major, agentInfo.UA.Minor, agentInfo.UA.Patch)
@@ -128,6 +141,9 @@ public class GoogleAnalyticsProvider(
 			: value;
 
 	private record GoogleAnalyticsRequest(
+		[property: JsonPropertyName("client_id")]
+		string ClientId,
+
 		[property: JsonPropertyName("device")]
 		GoogleAnalyticsDevice? Device,
 
@@ -135,7 +151,10 @@ public class GoogleAnalyticsProvider(
 		GoogleAnalyticsUserLocation? UserLocation,
 
 		[property: JsonPropertyName("events")]
-		GoogleAnalyticsEvent[] Events
+		GoogleAnalyticsEvent[] Events,
+
+		[property: JsonPropertyName("validation_behavior"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+		string? ValidationBehavior = null
 	);
 
 	private record GoogleAnalyticsDevice(
